@@ -20,8 +20,8 @@ python scripts/02_capturar_calibracion.py  # fotos del damero para la stereo cal
 
 ## Montaje de las cámaras
 
-Las dos **Logitech C270** van en un mástil fijo a la base (CAD: `cad/solidworks/01_Base_J0/CB-150_Modulo_Camaras.SLDASM`, detalle en
-[cad/solidworks/README.md §6.11](../cad/solidworks/README.md#611-cámaras-estéreo-cb-150--v71)). Valores nominales en `config/camaras.yaml` (`montaje`).
+Las dos **Logitech C270** van en un mástil fijo a la base (CAD de la cremallera: `cad/solidworks/01_Base_J0/CB-150C_Modulo_Camaras_Atras.SLDASM`, con el mástil detrás del tablero; el de la variante B: `cad/solidworks/10_Variante_B_Telescopico/01_Base_J0/CB-150_Modulo_Camaras.SLDASM`; detalle en
+[cad/solidworks/README.md §6.11](../cad/solidworks/README.md#611-cámaras-estéreo-cb-150--v71)). Valores nominales en `config/camaras.yaml` (`montaje`): son los de la variante B (CB-150); con la cremallera las cámaras están en otro lugar y los valores reales salen de la calibración cámara → robot.
 
 - Soporte **StereoVision_03** (STL en `cad/imprimir/01_Base_J0/`: base CB-156 + 2 tapas CB-157): cada C270 se cuelga con su pinza; **71 mm entre lentes**, paralelas, a ≈ 661 mm sobre el tablero y a 565 mm del centro de la esfera de trabajo. A esa distancia, en 720p la esfera queda ≈ 1° más alta que el campo vertical (se pierden ≈ 9 mm arriba y abajo): usar 640 × 480, que ve más en vertical, o verificarlo con el damero.
 - Para calibrar el par estéreo alcanza con el soporte solo (no hace falta el mástil): la calibración estéreo depende únicamente de cómo quedan las cámaras entre sí. Después no hay que moverlas dentro del soporte.

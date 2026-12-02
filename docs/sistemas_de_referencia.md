@@ -43,7 +43,7 @@ Con la ventosa alineada con el brazo (cabeceo −90°), el labio queda a ρ = 10
 
 ## Para simular en MATLAB / Simulink
 
-- Para exportar conviene usar el **brazo solo**, `cad/solidworks/13_Brazo_Solo/CB-001_Brazo_Solo.SLDASM`: sin base de madera, electrónica, cámaras ni motores, con las mismas articulaciones y los mismos sistemas SR0 … SR5.
+- Para exportar conviene usar el **brazo solo**, `cad/solidworks/10_Variante_B_Telescopico/13_Brazo_Solo/CB-001_Brazo_Solo.SLDASM` (tiene el prismático telescópico; de la cremallera no hay brazo solo): sin base de madera, electrónica, cámaras ni motores, con las mismas articulaciones y los mismos sistemas SR0 … SR5.
 
 - **Simscape Multibody Link** (complemento de SolidWorks) exporta el ensamblaje y arma las articulaciones a partir de las **relaciones de posición**. En CB-000 J1, J2 y J3 ya las tienen. La herramienta (J4 y J5) todavía es un bloque rígido: para simular la muñeca hay que articularla con relaciones (concéntrica en el eje de cabeceo y en el eje hueco).
 - Para armar el modelo a mano con bloques *File Solid* + *Revolute/Prismatic Joint*, exportar cada eslabón como STL con su sistema SR*i* de salida y usar la tabla DH de arriba para los *Rigid Transform*.

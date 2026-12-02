@@ -162,6 +162,34 @@ public static class PB
         return f;
     }
 
+    // Corte o saliente con ángulo de desmoldeo (grados): sirve para avellanados (corte que se achica con la profundidad: hacia = false)
+    public static Feature ExtrudeDraft(double start, double depth, bool cut, string name, double draftDeg, bool hacia)
+    {
+        start *= nSign; depth *= nSign;
+        var fm = M.FeatureManager;
+        bool flip = cut ? depth > 0 : depth < 0;
+        double d = Math.Abs(depth) * MM, ang = draftDeg * Math.PI / 180;
+        int t0 = Math.Abs(start) < 1e-9 ? (int)swStartConditions_e.swStartSketchPlane : (int)swStartConditions_e.swStartOffset;
+        double so = Math.Abs(start) * MM;
+        bool flipStart = start < 0;
+        Feature f = cut
+            ? fm.FeatureCut4(true, false, flip, (int)swEndConditions_e.swEndCondBlind, 0, d, 0, true, false, hacia, false, ang, 0,
+                false, false, false, false, false, true, true, true, true, false, t0, so, flipStart, false)
+            : fm.FeatureExtrusion3(true, false, flip, (int)swEndConditions_e.swEndCondBlind, 0, d, 0, true, false, hacia, false, ang, 0,
+                false, false, false, false, true, true, true, t0, so, flipStart);
+        if (f == null) { M.SketchManager.InsertSketch(true); throw new Exception("extrusion con desmoldeo fallo (" + name + ")"); }
+        if (name != null) f.Name = name;
+        M.ClearSelection2(true);
+        return f;
+    }
+    public static void Hex(double a, double b, double acrossFlats)
+    {
+        double r = acrossFlats / Math.Sqrt(3);
+        var q = new double[12];
+        for (int i = 0; i < 6; i++) { double t = Math.PI / 6 + i * Math.PI / 3; q[2 * i] = a + r * Math.Cos(t); q[2 * i + 1] = b + r * Math.Sin(t); }
+        Poly(q);
+    }
+
     public static void Color(Feature f, double r, double g, double b, double spec = 0.4)
     {
         double[] v = { r, g, b, 1, 1, spec, 0.3, 0, 0 };

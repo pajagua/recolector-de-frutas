@@ -2,7 +2,9 @@
 
 Lo que hace falta para la **herramienta**, la **base y la cintura (J1)**, el **hombro (J2)**, la **electrónica** y la **visión**. Sale de la BOM ([bom/BOM.md](../bom/BOM.md), columna **ID**) y del CAD v7.7.
 
-- **No incluye** el prismático J3 ni el eslabón E2, porque dependen de qué versión se use: telescópica (oficial desde la v7.12, [telescopica_lista_componentes.md](telescopica_lista_componentes.md) y BOM principal) o correa simple (v7A).
+> **v7.24–v7.25:** se corrigió lo que cambió en la base (carro del motor de J1 con tensor y caja de electrónica cerrada). CB-131, CB-141 y CB-142 ya no se usan: están en `_basurero/`. Lo propio de la cremallera (buje CB-311C del hombro, brazo y codo del mástil de las cámaras) está en [v7_prismatico.md](v7_prismatico.md) §4.1.
+
+- **No incluye** el prismático J3 ni el eslabón E2, porque dependen de qué versión se use: cremallera (la que se está armando, [v7_prismatico.md](v7_prismatico.md) §4.1) o telescópica (variante B, alternativa: [telescopica_lista_componentes.md](telescopica_lista_componentes.md) y BOM principal).
 - **No incluye** el riel J0, que todavía no está diseñado.
 - **Estado** es el de la BOM: *Prestado* (laboratorio), *Pedido* (compra grupal), *Por confirmar*, *En mano* o *Falta*.
 
@@ -78,12 +80,14 @@ La brida donde se atornilla la horquilla es parte del prismático: CB-402 en la 
 | H09 + H20 + H16 | M5 × 30 + arandela M5 + tuerca M5 autoblocante | 4 + 4 + 4 | patas → tablero |
 | H08 + H22 + H16 | M5 × 20 + separador M5 × 10 + tuerca M5 autoblocante | 8 + 8 + 8 | rodillos de la lazy susan |
 | H06 + H19 + H14 | M4 × 40 + arandela M4 + tuerca M4 autoblocante | 4 + 4 + 4 | placa fija 1M2A → tablero |
-| H05 + H19 + H14 | M4 × 30 + arandela M4 + tuerca M4 autoblocante | 4 + 4 + 4 | soporte del motor de J1 → tablero |
+| H09 + H20 + H16 | M5 × 30 + arandela M5 + tuerca M5 autoblocante | 4 + 4 + 4 | carro del motor de J1 (CB-132) → tablero, en 4 colisas (v7.24) |
+| H44 + H20 + H16 | M5 × 40 Allen + arandela M5 + tuerca M5 autoblocante | 2 + 2 + 2 | tope del tensor (CB-133) → tablero (v7.24) |
+| H43 + H20 | M5 × 30 hexagonal + 2 tuercas M5, arandela M5 | 1 + 1 | tensor de la correa de J1: empuja el carro desde el tope; la segunda tuerca es la contratuerca (v7.24) |
 | H07 + H14 | M4 × 45 + tuerca M4 autoblocante | 6 + 6 | torre → plato 1M1B |
 | H13 + H17 + H23 | M8 × 65 + tuerca M8 autoblocante + separador M8 × 20 (tubo de aluminio 10 × 8, cortado a 20 mm) | 1 + 1 + 2 | eje central de J1 |
 | H34 | M2 × 12 + tuerca M2 | 2 + 2 | final de carrera de J1 → poste CB-161 |
 | H36 | tirafondo Ø3,5 × 16 | 2 | poste CB-161 → tablero |
-| H02 | M3 × 8 | 6 | motor 37D → soporte CB-131 |
+| H01 | M3 × 6 Allen | 6 | motor 37D → carro CB-132 (v7.24) |
 
 ### Impreso (PETG) — STL en [01_Base_J0](../cad/imprimir/01_Base_J0/) y [02_Cintura_J1](../cad/imprimir/02_Cintura_J1/)
 
@@ -91,7 +95,8 @@ La brida donde se atornilla la horquilla es parte del prismático: CB-402 en la 
 |:--|:--|:--:|:--|
 | P01 | CB-112 Pata de la base | 4 | |
 | P02 | CB-121 Placa fija J1 (1M2A) | 1 | |
-| P03 | CB-131 Soporte del motor de J1 | 1 | |
+| P03 | CB-132 Carro del motor de J1 con tensor | 1 | v7.24 (reemplaza a CB-131) |
+| P03b | CB-133 Tope del tensor de J1 | 1 | v7.24 |
 | P05 | CB-201 Plato giratorio con dientes T5 (1M1B) | 1 | |
 | P06 | CB-210 Torre de la cintura | 1 | **318 mm de alto: no entra en la Ender 3 V2**, hay que partirla. Lleva la leva del final de carrera de J1 en la base |
 | P32 | CB-161 Poste del final de carrera de J1 | 1 | parado sobre la base |
@@ -111,7 +116,7 @@ La brida donde se atornilla la horquilla es parte del prismático: CB-402 en la 
 | H03 | M3 × 10 | – | 3 | tapa CB-303 → E2 | Falta |
 | X04 | Cianoacrilato | – | 1 | imán en el soporte | Falta |
 
-Impreso: P07 **CB-232** soporte del imán, P10 **CB-303** tapa de E2 / soporte del AS5600 y P11 **CB-305** buje D8. El buje conviene hacerlo en aluminio, porque transmite todo el torque del hombro. STL en [02_Cintura_J1](../cad/imprimir/02_Cintura_J1/) y [03_Hombro_E2_J2](../cad/imprimir/03_Hombro_E2_J2/).
+Impreso: P07 **CB-232** soporte del imán, P10 **CB-303** tapa de E2 / soporte del AS5600 y el buje del eje del 5840: con la cremallera, **CB-311C** (v7.23: a presión en el eje y E2 apretado con 1 × M4 × 14 y tuerca M4, ver [v7_prismatico.md](v7_prismatico.md) §4.1); con el telescópico, P11 **CB-305** buje D8, que conviene hacer en aluminio porque transmite todo el torque del hombro. STL en [02_Cintura_J1](../cad/imprimir/02_Cintura_J1/) y [03_Hombro_E2_J2](../cad/imprimir/03_Hombro_E2_J2/) (CB-305, en [10_Variante_B_Telescopico/03_Hombro_E2_J2](../cad/imprimir/10_Variante_B_Telescopico/03_Hombro_E2_J2/)).
 
 ---
 
@@ -133,16 +138,14 @@ Impreso: P07 **CB-232** soporte del imán, P10 **CB-303** tapa de E2 / soporte d
 | A04 | Cables, borneras y conectores | Dupont, JST, termocontraíble | 1 lote | cableado | Falta |
 | S04 | Final de carrera con palanca | microswitch 19,8 × 6,4 × 9,5, palanca metálica plana | 3 | home de J0, J1 y J3 (el de J1 está en la sección 2) | En mano |
 
-**Tornillería de la bandeja:**
-- 4 × M4 × 30 + arandela M4 + tuerca M4 autoblocante: bandeja → tablero (H05, H19, H14).
-- 4 × M3 × 10: Sabertooth → bandeja (H03).
-- 5 × M3 × 8: Arduino → bandeja (H02).
-- 2 × tirafondo Ø3,5 × 16: soporte CB-142 del PCA9685 → tablero (H36). 4 × M2,5 × 8: PCA9685 → CB-142 (H35). Impreso: P31 **CB-142**.
+**Tornillería de la caja (v7.24):**
+- 4 × M4 × 30 + arandela M4 + tuerca M4 autoblocante: caja CB-143 → tablero, desde adentro (H05, H19, H14).
+- 6 × M3 × 8: Arduino → caja; 4 × M3 × 8: Sabertooth → caja (H02, autorroscantes).
+- 4 × M2,5 × 8: PCA9685 → caja (H35).
+- 4 × M3 × 10: tapa CB-144 → caja (H03). El UBEC va entre 2 topes de la caja, con un precinto.
 - Final de carrera de J0 (provisorio): placa CB-162 bajo el tablero con 2 × tirafondo Ø3,5 × 16 (H36) y el switch con 2 × M2 × 10 (H33). Impreso: P33 **CB-162**.
 
-**Impreso:** P04 **CB-141** bandeja de electrónica, 210 × 100 mm.
-
-> El CAD modela un Sabertooth 2x60 y el del laboratorio es 2x25: revisar que los agujeros de la bandeja coincidan antes de imprimirla.
+**Impreso:** P04 **CB-143** caja de electrónica (212 × 106 × 65 mm) y P04b **CB-144** tapa (v7.24). La caja tiene los separadores del Sabertooth 2x25 (el del laboratorio) y los del Mega con el patrón oficial de agujeros.
 
 ---
 
@@ -161,6 +164,8 @@ Impreso: P07 **CB-232** soporte del imán, P10 **CB-303** tapa de E2 / soporte d
 | H30 | Autorroscante Ø3,5 × 10 | – | 4 | tapas → soporte | Falta |
 
 Impreso: P22 **CB-151** pie, P23 **CB-153** cabezal, P24 **CB-154** adaptador, P25 **CB-156** base del soporte y P26 **CB-157** tapas (2). STL en [01_Base_J0](../cad/imprimir/01_Base_J0/). P27 **CB-158** solo sirve para probar las cámaras en un trípode.
+
+Con la cremallera el mástil va detrás del tablero, sobre un brazo de tubo 20 × 20 de 367 mm (CB-163C) y el codo impreso CB-165C, sin el pie CB-151 ni sus tirafondos: ver [v7_prismatico.md](v7_prismatico.md) §4.1. El STL del pie CB-151 (variante B) está en [10_Variante_B_Telescopico/01_Base_J0](../cad/imprimir/10_Variante_B_Telescopico/01_Base_J0/).
 
 > Si se arma la telescópica, el tubo de 20 × 20 del interior (263 mm) sale de la misma barra que el mástil: comprar una barra de 1 m.
 

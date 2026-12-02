@@ -9,8 +9,8 @@
 | Préstamo laboratorio | 6 |
 | Compra grupal | 13 |
 | Propio | 6 |
-| Impresión 3D | 36 |
-| Por comprar | 65 |
+| Impresión 3D | 37 |
+| Por comprar | 67 |
 | Por definir | 7 |
 
 | Estado | Ítems |
@@ -18,7 +18,7 @@
 | En mano | 3 |
 | Prestado | 5 |
 | Pedido | 10 |
-| Falta | 107 |
+| Falta | 110 |
 | Por confirmar | 8 |
 
 **Gastado (compra grupal, sin envío): USD 135.69**
@@ -79,29 +79,29 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 | L02 | Carro del riel | Patines o rodamientos lineales | 1 | u | Por definir |  |
 | L03 | Correa GT2 abierta + poleas | ≈ 2,6 m, polea 20 dientes + polea tensora | 1 | u | Por definir | Revisar si el kit T04 la cubre |
 | A01 | Fuente 12 V DC | Corriente a dimensionar (≥ 10 A estimado) | 1 | u | Por definir | Sumar corriente de bloqueo de 37D + 5840 + paso a paso + bomba |
-| A02 | Regulador UBEC 6 V | ≥ 5 A | 1 | u | Por comprar | No alimentar los servos desde el 5 V del MEGA. Va a la bornera V+ del PCA9685 (E08) |
+| A02 | Regulador UBEC 6 V | ≥ 5 A | 1 | u | Por comprar | No alimentar los servos desde el 5 V del MEGA. Va a la bornera V+ del PCA9685 (E08). v7.24: dentro de la caja CB-143, entre 2 topes con un precinto (CAD: CB-519) |
 | A03 | Parada de emergencia + fusible | Pulsador hongo NC, portafusible | 1 | u | Por comprar |  |
 | A04 | Cables, borneras y conectores | Dupont, JST, termocontraíble | 1 | lote | Por comprar |  |
-| H01 | Tornillo M3 × 6 Allen | DIN 912 | 8 | u | Por comprar |  |
-| H02 | Tornillo M3 × 8 |  | 11 | u | Por comprar |  |
+| H01 | Tornillo M3 × 6 Allen | DIN 912 | 14 | u | Por comprar |  |
+| H02 | Tornillo M3 × 8 |  | 10 | u | Por comprar |  |
 | H03 | Tornillo M3 × 10 |  | 17 | u | Por comprar |  |
 | H04 | Tornillo M3 × 12 |  | 12 | u | Por comprar |  |
-| H05 | Tornillo M4 × 30 |  | 10 | u | Por comprar |  |
+| H05 | Tornillo M4 × 30 |  | 6 | u | Por comprar |  |
 | H06 | Tornillo M4 × 40 |  | 4 | u | Por comprar |  |
 | H07 | Tornillo M4 × 45 |  | 6 | u | Por comprar |  |
 | H08 | Tornillo M5 × 20 |  | 8 | u | Por comprar |  |
-| H09 | Tornillo M5 × 30 |  | 5 | u | Por comprar |  |
+| H09 | Tornillo M5 × 30 |  | 9 | u | Por comprar |  |
 | H10 | Tornillo M5 × 25 |  | 4 | u | Por comprar | No modelado: brida de 10 mm + placa de la horquilla de 8 mm + tuerca |
 | H11 | Tornillo M4 × 10 Allen | DIN 912 | 2 | u | Por comprar |  |
 | H12 | Tornillo M8 × 25 |  | 1 | u | Por comprar | No modelado |
 | H13 | Tornillo M8 × 65 hexagonal |  | 1 | u | Por comprar |  |
-| H14 | Tuerca M4 autoblocante |  | 18 | u | Por comprar |  |
+| H14 | Tuerca M4 autoblocante |  | 14 | u | Por comprar |  |
 | H15 | Tuerca M4 |  | 2 | u | Por comprar |  |
-| H16 | Tuerca M5 autoblocante |  | 17 | u | Por comprar |  |
+| H16 | Tuerca M5 autoblocante |  | 23 | u | Por comprar |  |
 | H17 | Tuerca M8 autoblocante |  | 1 | u | Por comprar |  |
 | H18 | Tuerca M8 |  | 1 | u | Por comprar |  |
-| H19 | Arandela M4 | DIN 125 (Ø9) | 14 | u | Por comprar |  |
-| H20 | Arandela M5 |  | 5 | u | Por comprar |  |
+| H19 | Arandela M4 | DIN 125 (Ø9) | 10 | u | Por comprar |  |
+| H20 | Arandela M5 |  | 12 | u | Por comprar |  |
 | H22 | Separador M5 × 10 |  | 8 | u | Por comprar |  |
 | H23 | Separador M8 × 20 | Tubo de aluminio 10 × 8 (pared 1), cortado a 20 mm | 2 | u | Por comprar | El agujero central del plato 1M1B es Ø11: un separador de Ø12 no entra (v7.11). Uno va dentro del plato y el otro entre los dos 608ZZ; apoyan en el anillo interior |
 | H24 | Pasador de acero Ø3 | Ø3 × 30 / Ø3 × 25 / Ø3 × 20 mm | 3 | u | Por comprar | Al ras: el intermedio desliza en el canal con 0,5 mm de juego y el interior en el buje delantero con 0,2 mm (una cabeza de tornillo roza). Además pegar con epoxi |
@@ -115,14 +115,16 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 | H33 | Tornillo M2 × 10 autorroscante | Cabeza redonda | 2 | u | Por comprar | Pilotos de Ø1,6 en las piezas impresas |
 | H34 | Tornillo M2 × 12 | Cabeza redonda; 2 tuercas M2 para el de J1 | 6 | u | Por comprar | Piloto de Ø1,6 en la pared de abajo del alojamiento de CB-301B |
 | H35 | Tornillo M2,5 × 8 autorroscante | Cabeza redonda | 4 | u | Por comprar |  |
-| H36 | Tirafondo Ø3,5 × 16 | Cabeza redonda | 6 | u | Por comprar | Pilotos de Ø2,5 en el tablero (CB-111) |
+| H36 | Tirafondo Ø3,5 × 16 | Cabeza redonda | 4 | u | Por comprar | Pilotos de Ø2,5 en el tablero (CB-111) |
 | H37 | Tornillo M3 × 25 + tuerca M3 autoblocante |  | 1 | u | Por comprar |  |
 | H38 | Tornillo M3 × 20 + tuerca M3 autoblocante |  | 1 | u | Por comprar |  |
 | H39 | Tornillo M3 × 4 |  | 2 | u | Por comprar | No pueden asomar por dentro del tubo: por ahí pasa la correa 2:1 |
 | H40 | Tornillo M3 × 5 |  | 2 | u | Por comprar | No pueden asomar por dentro del tubo |
 | H41 | Tornillo M3 × 10 + placa de apriete impresa |  | 1 | u | Por comprar | Placa no modelada |
 | H42 | Tornillo M2 × 6 + placa dentada impresa |  | 2 | u | Por comprar | Placa no modelada |
-| X01 | Tablero contrachapado o MDF | 400 × 300 × 16 mm | 1 | u | Por comprar | Agujeros: eje J1 Ø35, motor J1 Ø42, placa 1M2A, módulo del motor J1 (ranuras), bandeja y 4 patas (ver CB-111). Pilotos Ø2,5 de 6 tirafondos de los soportes de los finales de carrera y del PCA9685 |
+| H43 | Tornillo M5 × 30 cabeza hexagonal | DIN 933 + 2 tuercas M5 | 1 | u | Por comprar | No modelado |
+| H44 | Tornillo M5 × 40 Allen | DIN 912 | 2 | u | Por comprar | No modelado |
+| X01 | Tablero contrachapado o MDF | 400 × 300 × 16 mm | 1 | u | Por comprar | Agujeros (v7.24, ver CB-111): eje J1 Ø35, ranura del motor de J1 (40 × 50), 6 × Ø5,5 del carro y del tope del motor de J1, placa 1M2A, 4 × Ø4,5 y paso de cables (12 × 28) de la caja de electrónica, 2 × Ø5,5 del brazo del mástil (cremallera) y 4 patas. Pilotos Ø2,5 de 4 tirafondos de los finales de carrera |
 | X02 | Filamento PETG | 1,75 mm | 4 | kg | Por comprar | Estimado 3–4 kg: calcular con el slicer |
 | X03 | Epoxi bicomponente |  | 1 | u | Por comprar |  |
 | X04 | Cianoacrilato |  | 1 | u | Por comprar |  |
@@ -155,11 +157,11 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 | E01 | Arduino MEGA 2560 | ATmega2560, 5 V | 1 | u | Controlador principal | Préstamo laboratorio | Prestado | Devolver al terminar el TPF |
 | E02 | RAMPS 1.4 | Shield para MEGA, 5 zócalos de driver | 1 | u | Drivers paso a paso, finales de carrera y salidas MOSFET | Préstamo laboratorio | Prestado | Devolver al terminar el TPF |
 | E03 | Driver A4988 | Paso a paso, 2 A pico, 8–35 V | 1 | u | J3 prismático (NEMA 17 + correa GT2, telescópico 2:1), en zócalo de la RAMPS | Préstamo laboratorio | Prestado | El laboratorio tiene 14: conviene pedir 1 de repuesto. Con un NEMA 17 de 1,7 A, regular a ≈ 1,2 A y poner disipador |
-| E04 | Sabertooth dual 25A | 2 canales DC, 6–30 V | 1 | u | J1 cintura (37D) y J2 hombro (5840) | Préstamo laboratorio | Prestado | El CAD (CB-510) modela un Sabertooth 2x60; el del laboratorio es 2x25: revisar agujeros en la bandeja CB-141 |
+| E04 | Sabertooth dual 25A | 2 canales DC, 6–30 V | 1 | u | J1 cintura (37D) y J2 hombro (5840) | Préstamo laboratorio | Prestado | v7.24: en la caja CB-143 (separadores en 44,45 × 57,15); CAD: CB-518 (modelo simple del 2x25) |
 | E05 | Driver TB6600 | Paso a paso 4 A (5 A pico), 9–40 V | 1 | u | J0 riel (NEMA 17) | Préstamo laboratorio | Prestado | Devolver al terminar el TPF |
 | E06 | ProtoScrew Shield | Borneras para Arduino | 1 | u | Cableado | Préstamo laboratorio | Por confirmar | Figuraba en la BOM anterior para pedir; confirmar si se usa con la RAMPS |
 | E07 | Módulo MOSFET 12 V | Canal lógico 5 V, ≥ 3 A | 2 | u | Bomba de vacío y electroválvula | Por comprar | Falta | Alternativa: salidas D8/D9/D10 de la RAMPS |
-| E08 | Módulo PCA9685 | 16 canales PWM, I2C (0x40), 62,7 × 25,3, agujeros a 56,7 × 19,3 | 1 | u | Servos MG996R de J4 y J5; SDA y SCL a D20 y D21 del MEGA, V+ desde el UBEC A02 | Propio | En mano | CAD: CB-517 sobre el soporte CB-142, al lado de la bandeja. Agujeros para M2,5 |
+| E08 | Módulo PCA9685 | 16 canales PWM, I2C (0x40), 62,7 × 25,3, agujeros a 56,7 × 19,3 | 1 | u | Servos MG996R de J4 y J5; SDA y SCL a D20 y D21 del MEGA, V+ desde el UBEC A02 | Propio | En mano | CAD: CB-517 dentro de la caja CB-143 (v7.24). Agujeros para M2,5 |
 
 ### Motores y actuadores
 
@@ -236,7 +238,7 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 | ID | Componente | Especificación | Cant. | Un. | Uso | Origen | Estado | Notas |
 |---|---|---|---|---|---|---|---|---|
 | A01 | Fuente 12 V DC | Corriente a dimensionar (≥ 10 A estimado) | 1 | u | Motores DC, paso a paso y bomba | Por definir | Falta | Sumar corriente de bloqueo de 37D + 5840 + paso a paso + bomba |
-| A02 | Regulador UBEC 6 V | ≥ 5 A | 1 | u | Servos MG996R | Por comprar | Falta | No alimentar los servos desde el 5 V del MEGA. Va a la bornera V+ del PCA9685 (E08) |
+| A02 | Regulador UBEC 6 V | ≥ 5 A | 1 | u | Servos MG996R | Por comprar | Falta | No alimentar los servos desde el 5 V del MEGA. Va a la bornera V+ del PCA9685 (E08). v7.24: dentro de la caja CB-143, entre 2 topes con un precinto (CAD: CB-519) |
 | A03 | Parada de emergencia + fusible | Pulsador hongo NC, portafusible | 1 | u | Seguridad: corta la potencia de motores | Por comprar | Falta |  |
 | A04 | Cables, borneras y conectores | Dupont, JST, termocontraíble | 1 | lote | Cableado general | Por comprar | Falta |  |
 
@@ -244,26 +246,26 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 
 | ID | Componente | Especificación | Cant. | Un. | Uso | Origen | Estado | Notas |
 |---|---|---|---|---|---|---|---|---|
-| H01 | Tornillo M3 × 6 Allen | DIN 912 | 8 | u | 4 NEMA 17 → placa CB-306 · 4 AS5600 → tapa de E2 | Por comprar | Falta |  |
-| H02 | Tornillo M3 × 8 |  | 11 | u | 6 motor 37D → soporte · 5 Arduino MEGA → bandeja | Por comprar | Falta |  |
-| H03 | Tornillo M3 × 10 |  | 17 | u | 3 tapa de E2 → E2 · 4 Sabertooth → bandeja · 4 pestañas del servo de torsión → porta-servo · 2 porta-servo → piso de la caja · 4 placa CB-306 → insertos de E2 | Por comprar | Falta |  |
+| H01 | Tornillo M3 × 6 Allen | DIN 912 | 14 | u | 4 NEMA 17 → placa CB-306 · 4 AS5600 → tapa de E2 · 6 motor 37D → carro CB-132 (v7.24) | Por comprar | Falta |  |
+| H02 | Tornillo M3 × 8 |  | 10 | u | 6 Arduino MEGA → caja CB-143 · 4 Sabertooth → caja CB-143 (autorroscantes; v7.24) | Por comprar | Falta |  |
+| H03 | Tornillo M3 × 10 |  | 17 | u | 3 tapa de E2 → E2 · 4 tapa CB-144 → caja CB-143 (v7.24) · 4 pestañas del servo de torsión → porta-servo · 2 porta-servo → piso de la caja · 4 placa CB-306 → insertos de E2 | Por comprar | Falta |  |
 | H04 | Tornillo M3 × 12 |  | 12 | u | 4 tapa de la caja de torsión · 4 pestañas del servo de muñeca → horquilla (Allen, con tuerca H27) · 4 base del soporte estéreo CB-156 → adaptador CB-154 | Por comprar | Falta |  |
-| H05 | Tornillo M4 × 30 |  | 10 | u | 4 soporte motor J1 → tablero · 2 soporte del imán → torre · 4 bandeja → tablero | Por comprar | Falta |  |
+| H05 | Tornillo M4 × 30 |  | 6 | u | 2 soporte del imán → torre · 4 caja de electrónica → tablero (v7.24) | Por comprar | Falta |  |
 | H06 | Tornillo M4 × 40 |  | 4 | u | Placa fija 1M2A → tablero | Por comprar | Falta |  |
 | H07 | Tornillo M4 × 45 |  | 6 | u | Torre 2M1D → plato 1M1B | Por comprar | Falta |  |
 | H08 | Tornillo M5 × 20 |  | 8 | u | Ejes de los rodillos | Por comprar | Falta |  |
-| H09 | Tornillo M5 × 30 |  | 5 | u | 4 patas → tablero · 1 pivote de la barra estéreo (CB-153/154) | Por comprar | Falta |  |
+| H09 | Tornillo M5 × 30 |  | 9 | u | 4 patas → tablero · 4 carro del motor de J1 → tablero (v7.24) · 1 pivote de la barra estéreo (CB-153/154) | Por comprar | Falta |  |
 | H10 | Tornillo M5 × 25 |  | 4 | u | Horquilla → brida de E3 | Por comprar | Falta | No modelado: brida de 10 mm + placa de la horquilla de 8 mm + tuerca |
 | H11 | Tornillo M4 × 10 Allen | DIN 912 | 2 | u | Motor 5840 → torre (rosca M4 prof. 6 del motor), con arandela H19 | Por comprar | Falta |  |
 | H12 | Tornillo M8 × 25 |  | 1 | u | Pivote libre de la muñeca | Por comprar | Falta | No modelado |
 | H13 | Tornillo M8 × 65 hexagonal |  | 1 | u | Eje central de J1 | Por comprar | Falta |  |
-| H14 | Tuerca M4 autoblocante |  | 18 | u | 6 torre/plato · 4 placa 1M2A · 4 soporte J1 · 4 bandeja | Por comprar | Falta |  |
+| H14 | Tuerca M4 autoblocante |  | 14 | u | 6 torre/plato · 4 placa 1M2A · 4 caja de electrónica | Por comprar | Falta |  |
 | H15 | Tuerca M4 |  | 2 | u | Soporte del imán (dentro de la torre) | Por comprar | Falta |  |
-| H16 | Tuerca M5 autoblocante |  | 17 | u | 8 rodillos · 4 patas · 4 horquilla → brida de E3 · 1 pivote de la barra estéreo | Por comprar | Falta |  |
+| H16 | Tuerca M5 autoblocante |  | 23 | u | 8 rodillos · 4 patas · 4 carro y 2 tope del motor de J1 (v7.24) · 4 horquilla → brida de E3 · 1 pivote de la barra estéreo | Por comprar | Falta |  |
 | H17 | Tuerca M8 autoblocante |  | 1 | u | Eje central de J1 | Por comprar | Falta |  |
 | H18 | Tuerca M8 |  | 1 | u | Pivote libre de la muñeca | Por comprar | Falta |  |
-| H19 | Arandela M4 | DIN 125 (Ø9) | 14 | u | 12 bajo el tablero · 2 bajo la cabeza de los M4 × 10 del 5840 (entran en el avellanado Ø11,5) | Por comprar | Falta |  |
-| H20 | Arandela M5 |  | 5 | u | 4 patas · 1 polea loca de J3 (sobre el pasador Ø5) | Por comprar | Falta |  |
+| H19 | Arandela M4 | DIN 125 (Ø9) | 10 | u | 8 bajo el tablero (placa 1M2A y caja) · 2 bajo la cabeza de los M4 × 10 del 5840 (entran en el avellanado Ø11,5) | Por comprar | Falta |  |
+| H20 | Arandela M5 |  | 12 | u | 4 patas · 6 carro y tope del motor de J1 (abajo del tablero) · 1 asiento del tensor en el carro CB-132 · 1 polea loca de J3 (sobre el pasador Ø5) | Por comprar | Falta |  |
 | H22 | Separador M5 × 10 |  | 8 | u | Rodillos de la lazy susan | Por comprar | Falta |  |
 | H23 | Separador M8 × 20 | Tubo de aluminio 10 × 8 (pared 1), cortado a 20 mm | 2 | u | Eje central de J1 | Por comprar | Falta | El agujero central del plato 1M1B es Ø11: un separador de Ø12 no entra (v7.11). Uno va dentro del plato y el otro entre los dos 608ZZ; apoyan en el anillo interior |
 | H24 | Pasador de acero Ø3 | Ø3 × 30 / Ø3 × 25 / Ø3 × 20 mm | 3 | u | Tapón CB-412B → tubo intermedio · buje CB-422B → tubo interior · brida CB-432B → tubo interior | Por comprar | Falta | Al ras: el intermedio desliza en el canal con 0,5 mm de juego y el interior en el buje delantero con 0,2 mm (una cabeza de tornillo roza). Además pegar con epoxi |
@@ -276,20 +278,22 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 | H32 | Seguro (anillo elástico) para eje de 30 mm | DIN 471, 30 × 1,5 | 1 | u | Frena el eje hueco hacia arriba, debajo del rodamiento del piso | Por comprar | Falta | Se pone con pinza de seguros (exterior). CAD: CB-623 |
 | H33 | Tornillo M2 × 10 autorroscante | Cabeza redonda | 2 | u | Final de carrera de J0 → CB-162 | Por comprar | Falta | Pilotos de Ø1,6 en las piezas impresas |
 | H34 | Tornillo M2 × 12 | Cabeza redonda; 2 tuercas M2 para el de J1 | 6 | u | 2 final de carrera de J1 → poste CB-161 (con tuerca, en las colisas) · 2 final de carrera de J3 → alojamiento de CB-301B (autorroscantes) · 2 final de carrera de J2 → oreja de CB-303 (autorroscantes, pilotos Ø1,7) | Por comprar | Falta | Piloto de Ø1,6 en la pared de abajo del alojamiento de CB-301B |
-| H35 | Tornillo M2,5 × 8 autorroscante | Cabeza redonda | 4 | u | PCA9685 → soporte CB-142 | Por comprar | Falta |  |
-| H36 | Tirafondo Ø3,5 × 16 | Cabeza redonda | 6 | u | Soportes CB-142 (PCA9685), CB-161 (final de J1) y CB-162 (final de J0) → tablero | Por comprar | Falta | Pilotos de Ø2,5 en el tablero (CB-111) |
+| H35 | Tornillo M2,5 × 8 autorroscante | Cabeza redonda | 4 | u | PCA9685 → caja CB-143 (v7.24) | Por comprar | Falta |  |
+| H36 | Tirafondo Ø3,5 × 16 | Cabeza redonda | 4 | u | Soportes CB-161 (final de J1) y CB-162 (final de J0) → tablero | Por comprar | Falta | Pilotos de Ø2,5 en el tablero (CB-111) |
 | H37 | Tornillo M3 × 25 + tuerca M3 autoblocante |  | 1 | u | Eje de la polea 16T trasera (tapón CB-412B) | Por comprar | Falta |  |
 | H38 | Tornillo M3 × 20 + tuerca M3 autoblocante |  | 1 | u | Eje de la polea 16T delantera (soporte CB-413B) | Por comprar | Falta |  |
 | H39 | Tornillo M3 × 4 |  | 2 | u | Soporte CB-413B → tubo intermedio (roscado en la pared) | Por comprar | Falta | No pueden asomar por dentro del tubo: por ahí pasa la correa 2:1 |
 | H40 | Tornillo M3 × 5 |  | 2 | u | Pinza CB-415B → tubo intermedio (roscado en la pared) | Por comprar | Falta | No pueden asomar por dentro del tubo |
 | H41 | Tornillo M3 × 10 + placa de apriete impresa |  | 1 | u | Anclaje de la correa 2:1 en E2, 72 mm delante de J2 | Por comprar | Falta | Placa no modelada |
 | H42 | Tornillo M2 × 6 + placa dentada impresa |  | 2 | u | Correa 2:1 → tubo interior (dentro del buje CB-422B) | Por comprar | Falta | Placa no modelada |
+| H43 | Tornillo M5 × 30 cabeza hexagonal | DIN 933 + 2 tuercas M5 | 1 | u | Tensor de la correa de J1: empuja el carro CB-132 desde el tope CB-133; la segunda tuerca es la contratuerca (v7.24) | Por comprar | Falta | No modelado |
+| H44 | Tornillo M5 × 40 Allen | DIN 912 | 2 | u | Tope CB-133 → tablero, con arandela y tuerca autoblocante abajo (v7.24) | Por comprar | Falta | No modelado |
 
 ### Materia prima y consumibles
 
 | ID | Componente | Especificación | Cant. | Un. | Uso | Origen | Estado | Notas |
 |---|---|---|---|---|---|---|---|---|
-| X01 | Tablero contrachapado o MDF | 400 × 300 × 16 mm | 1 | u | Base del brazo | Por comprar | Falta | Agujeros: eje J1 Ø35, motor J1 Ø42, placa 1M2A, módulo del motor J1 (ranuras), bandeja y 4 patas (ver CB-111). Pilotos Ø2,5 de 6 tirafondos de los soportes de los finales de carrera y del PCA9685 |
+| X01 | Tablero contrachapado o MDF | 400 × 300 × 16 mm | 1 | u | Base del brazo | Por comprar | Falta | Agujeros (v7.24, ver CB-111): eje J1 Ø35, ranura del motor de J1 (40 × 50), 6 × Ø5,5 del carro y del tope del motor de J1, placa 1M2A, 4 × Ø4,5 y paso de cables (12 × 28) de la caja de electrónica, 2 × Ø5,5 del brazo del mástil (cremallera) y 4 patas. Pilotos Ø2,5 de 4 tirafondos de los finales de carrera |
 | X02 | Filamento PETG | 1,75 mm | 4 | kg | Piezas impresas | Por comprar | Falta | Estimado 3–4 kg: calcular con el slicer |
 | X03 | Epoxi bicomponente |  | 1 | u | Buje D8 en E2 · brida, bujes y tapón de los tubos del telescopio | Por comprar | Falta |  |
 | X04 | Cianoacrilato |  | 1 | u | Imán en el soporte CB-232 | Por comprar | Falta |  |
@@ -306,16 +310,18 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 |---|---|---|---|---|---|---|---|---|
 | P01 | CB-112 Pata de la base | PETG, ≥ 4 perímetros | 4 | u |  | Impresión 3D | Falta |  |
 | P02 | CB-121 Placa fija J1 (1M2A) | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta |  |
-| P03 | CB-131 Soporte motor J1 (37D) | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta |  |
-| P04 | CB-141 Bandeja de electrónica | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | 210 × 100 mm |
+| P03 | CB-132 Carro del motor de J1 con tensor (37D) | PETG, 5 perímetros, 40 % | 1 | u | Motor 37D + polea T5; corre en 4 colisas | Impresión 3D | Falta | v7.24: reemplaza a CB-131. STL: cad/imprimir/01_Base_J0/CB-132_Soporte_Motor_J1_Tensor.stl |
+| P03b | CB-133 Tope del tensor de J1 | PETG, 100 % | 1 | u | Tornillo empujador M5 × 30 del carro | Impresión 3D | Falta | v7.24. STL: cad/imprimir/01_Base_J0/CB-133_Tope_Tensor_J1.stl |
+| P04 | CB-143 Caja de electrónica | PETG, 4 perímetros, 20 % | 1 | u | Mega + RAMPS, Sabertooth 2x25, PCA9685, UBEC | Impresión 3D | Falta | v7.24: reemplaza a CB-141 y CB-142; 212 × 106 × 65 mm. STL: cad/imprimir/01_Base_J0/CB-143_Caja_Electronica.stl |
+| P04b | CB-144 Tapa de la caja de electrónica | PETG, 4 perímetros | 1 | u | Rejillas y agujeros de un ventilador de 40 mm opcional | Impresión 3D | Falta | v7.24. STL: cad/imprimir/01_Base_J0/CB-144_Tapa_Caja_Electronica.stl |
 | P05 | CB-201 Plato giratorio con dientes T5 (1M1B) | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta |  |
 | P06 | CB-210 Torre de cintura (2M1D mod) | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | 318 mm de alto: hay que partirla para la Ender 3 V2 · leva del final de carrera de J1 en la base (v7.13: aprieta el switch con J1 entre −95° y −68°) · v7.13: asiento Ø18 |
 | P07 | CB-232 Soporte del imán | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta |  |
-| P08 | CB-301B Eslabón E2 telescópico | PETG: cubo ≥ 6 perímetros 50 %, manga 4 perímetros 25 % | 1 | u |  | Impresión 3D | Falta | 305 mm de largo: partir en 2 tramos. Alojamiento del final de carrera de J3 en la pared trasera (v7.12). STL: cad/imprimir/11_v7B_Prismatico_Telescopico/CB-301B_Eslabon_E2_v7B_Telescopico.stl |
-| P09 | CB-432B Brida de E3 para tubo 20 × 20 | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | Tapón al 100 % de relleno. STL: cad/imprimir/11_v7B_Prismatico_Telescopico/CB-432B_Brida_E3_Herramienta_20x20.stl |
+| P08 | CB-301B Eslabón E2 telescópico | PETG: cubo ≥ 6 perímetros 50 %, manga 4 perímetros 25 % | 1 | u |  | Impresión 3D | Falta | 305 mm de largo: partir en 2 tramos. Alojamiento del final de carrera de J3 en la pared trasera (v7.12). STL: cad/imprimir/10_Variante_B_Telescopico/03_Hombro_E2_J2/CB-301B_Eslabon_E2_v7B_Telescopico.stl |
+| P09 | CB-432B Brida de E3 para tubo 20 × 20 | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | Tapón al 100 % de relleno. STL: cad/imprimir/10_Variante_B_Telescopico/04_Prismatico_E3_J3/CB-432B_Brida_E3_Herramienta_20x20.stl |
 | P10 | CB-303 Tapa de E2 / soporte AS5600 | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | v7.15: con la oreja del final de carrera de J2. STL: cad/imprimir/03_Hombro_E2_J2/CB-303_Tapa_E2_Soporte_AS5600.stl |
-| P11 | CB-305 Buje D8 del hombro | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | Mejor en aluminio: transmite el torque del hombro (≈ 39 kg·cm de pico) |
-| P12 | CB-412B Tapón trasero del intermedio con polea 16T | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | Relleno 100 %. STL: cad/imprimir/11_v7B_Prismatico_Telescopico/CB-412B_Tapon_Trasero_Intermedio_Polea.stl |
+| P11 | CB-305 Buje D8 del hombro | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | Solo la variante B: la cremallera usa el buje CB-311C (v7.23). Mejor en aluminio. STL: cad/imprimir/10_Variante_B_Telescopico/03_Hombro_E2_J2/CB-305_Buje_D8_Hombro.stl |
+| P12 | CB-412B Tapón trasero del intermedio con polea 16T | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | Relleno 100 %. STL: cad/imprimir/10_Variante_B_Telescopico/04_Prismatico_E3_J3/CB-412B_Tapon_Trasero_Intermedio_Polea.stl |
 | P13 | CB-601 Horquilla U | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta |  |
 | P14 | CB-602 Porta-servo | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | Ranura para el cable del servo de torsión (v7.3); el cable sale por la muesca de la caja CB-603. STL: cad/imprimir/00_Herramienta/CB-602_Porta_Servo.stl |
 | P15 | CB-603 Caja de torsión | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | Ventana para el cable del servo de torsión (v7.4). STL: cad/imprimir/00_Herramienta/CB-603_Caja_Torsion.stl |
@@ -333,10 +339,9 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 | P28 | CB-620 Llave de montaje del racor (herramienta) | PETG, 4 perímetros, 50 % | 1 | u | Apretar el racor N03 contra la ventosa desde el lado de la polea | Impresión 3D | Falta | No va en el robot. Hexágono de 12,4 para el racor de 12. STL: cad/imprimir/00_Herramienta/CB-620_Llave_Montaje_Racor.stl |
 | P29 | CB-621 Separador del eje hueco | PETG, 100 % | 1 | u | Entre el cubo de la polea del eje y el rodamiento 6806 de la tapa | Impresión 3D | Falta | Ø30,4 / Ø33,4 × 4,5. STL: cad/imprimir/00_Herramienta/CB-621_Separador_Eje_Hueco.stl |
 | P30 | CB-622 Arandela del seguro del eje hueco | PETG, 100 % | 1 | u | Entre el rodamiento 6806 del piso y el seguro H32 | Impresión 3D | Falta | Ø30,3 / Ø33,4 × 1. STL: cad/imprimir/00_Herramienta/CB-622_Arandela_Seguro_Eje.stl |
-| P31 | CB-142 Soporte del PCA9685 | PETG, ≥ 4 perímetros | 1 | u | PCA9685 al tablero, al lado de la bandeja | Impresión 3D | Falta | Placa sobre la cama. STL: cad/imprimir/01_Base_J0/CB-142_Soporte_PCA9685.stl |
 | P32 | CB-161 Poste del final de carrera de J1 | PETG, ≥ 4 perímetros | 1 | u | Final de carrera de J1 bajo el borde de la torre | Impresión 3D | Falta | Parado sobre la base. STL: cad/imprimir/01_Base_J0/CB-161_Soporte_Final_Carrera_J1.stl |
 | P33 | CB-162 Placa del final de carrera de J0 | PETG, ≥ 4 perímetros | 1 | u | Final de carrera de J0 bajo el tablero (provisoria: falta definir el riel) | Impresión 3D | Falta | Plana sobre la cama. STL: cad/imprimir/01_Base_J0/CB-162_Soporte_Final_Carrera_J0.stl |
-| P35 | CB-413B Soporte de la polea delantera | PETG, 100 % | 1 | u |  | Impresión 3D | Falta | Sobre la punta delantera del intermedio. STL: cad/imprimir/11_v7B_Prismatico_Telescopico/CB-413B_Soporte_Polea_Delantera.stl |
-| P36 | CB-414B Buje delantero del intermedio | PETG, 100 % | 1 | u |  | Impresión 3D | Falta | Mejor en PTFE o UHMW mecanizado. STL: cad/imprimir/11_v7B_Prismatico_Telescopico/CB-414B_Buje_Delantero_Intermedio.stl |
-| P37 | CB-415B Pinza de la correa de la etapa 1 | PETG, 100 % | 1 | u |  | Impresión 3D | Falta | Une el intermedio con la correa del motor. STL: cad/imprimir/11_v7B_Prismatico_Telescopico/CB-415B_Pinza_Correa_Etapa1.stl |
-| P38 | CB-422B Buje trasero del interior con pinza 2:1 | PETG, 100 % | 1 | u |  | Impresión 3D | Falta | Patines de 25,6 mm: el interior entra por atrás. STL: cad/imprimir/11_v7B_Prismatico_Telescopico/CB-422B_Buje_Trasero_Interior_Pinza_2a1.stl |
+| P35 | CB-413B Soporte de la polea delantera | PETG, 100 % | 1 | u |  | Impresión 3D | Falta | Sobre la punta delantera del intermedio. STL: cad/imprimir/10_Variante_B_Telescopico/04_Prismatico_E3_J3/CB-413B_Soporte_Polea_Delantera.stl |
+| P36 | CB-414B Buje delantero del intermedio | PETG, 100 % | 1 | u |  | Impresión 3D | Falta | Mejor en PTFE o UHMW mecanizado. STL: cad/imprimir/10_Variante_B_Telescopico/04_Prismatico_E3_J3/CB-414B_Buje_Delantero_Intermedio.stl |
+| P37 | CB-415B Pinza de la correa de la etapa 1 | PETG, 100 % | 1 | u |  | Impresión 3D | Falta | Une el intermedio con la correa del motor. STL: cad/imprimir/10_Variante_B_Telescopico/04_Prismatico_E3_J3/CB-415B_Pinza_Correa_Etapa1.stl |
+| P38 | CB-422B Buje trasero del interior con pinza 2:1 | PETG, 100 % | 1 | u |  | Impresión 3D | Falta | Patines de 25,6 mm: el interior entra por atrás. STL: cad/imprimir/10_Variante_B_Telescopico/04_Prismatico_E3_J3/CB-422B_Buje_Trasero_Interior_Pinza_2a1.stl |
