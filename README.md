@@ -49,15 +49,15 @@ Detalle y puntos abiertos: [docs/arquitectura.md](docs/arquitectura.md).
 recolector-de-frutas/
 ├─ bom/            BOM completa (CSV editable, Excel y Markdown generados)
 ├─ cad/
-│  ├─ solidworks/  ensamblaje completo del brazo + herramienta (abrir CB-000)
-│  ├─ herramienta/ fuente OpenSCAD de la herramienta y sus STL
-│  └─ imprimir/    STL/3MF finales listos para imprimir
+│  ├─ solidworks/  ensamblaje completo del brazo + herramienta, por subsistema (abrir CB-000C o CB-000T)
+│  └─ imprimir/    STL finales listos para imprimir, con las mismas carpetas que solidworks/
 ├─ electronica/    diagrama de conexiones y pines
 ├─ firmware/       Arduino MEGA + RAMPS 1.4 (PlatformIO)
 ├─ vision/         PC: cámaras estéreo, calibración, detección de naranjas
 ├─ control/        PC: cinemática, trayectorias, enlace serial con el MEGA
 ├─ docs/           arquitectura, protocolo serial, diagramas e imágenes
-└─ entregas/       entregas parciales del curso (solo historial, no se editan)
+├─ entregas/       entregas parciales del curso (solo historial, no se editan)
+└─ _basurero/      lo que ya no se usa (CAD, STL, imágenes), con la misma ruta que tenía: elegir qué borrar (ver LEEME.md)
 ```
 
 Flujo del software:

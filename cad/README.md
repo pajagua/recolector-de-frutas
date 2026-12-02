@@ -2,9 +2,10 @@
 
 | Carpeta | Contenido |
 |---|---|
-| [solidworks/](solidworks/README.md) | **Ensamblaje completo** del brazo con la herramienta (SolidWorks 2026). Abrir `CB-000_CitriBot_Ensamblaje_General.SLDASM`. STEP del conjunto en `solidworks/07_STEP/` |
-| [herramienta/](herramienta/) | Fuente paramétrica OpenSCAD de la herramienta (muñeca + torsión) y sus STL |
-| [imprimir/](imprimir/README.md) | STL/3MF finales, listos para imprimir |
+| [solidworks/](solidworks/README.md) | **Ensamblaje completo** del brazo con la herramienta (SolidWorks 2026), con una carpeta por subsistema. Abrir `CB-000C_CitriBot_v7C_Cremallera.SLDASM` (tubo de 30 × 30) o `CB-000T_CitriBot_Cremallera_Tubo31.75.SLDASM` (tubo de 31,75). La variante B (telescópica) está en `solidworks/10_Variante_B_Telescopico/` |
+| [imprimir/](imprimir/README.md) | STL finales, listos para imprimir, en las mismas carpetas que `solidworks/` |
+
+La herramienta está en `solidworks/09_Herramienta/` (CB-6xx) y sus STL en `imprimir/00_Herramienta/`. Lo que ya no se usa está en [`_basurero/`](../_basurero/LEEME.md), en la raíz del repo.
 
 ## Convención de nombres
 

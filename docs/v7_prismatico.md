@@ -9,8 +9,8 @@ Los dos diseños finales del prismático J3 (desde la v7.15 no hay otros en el r
 
 | Diseño | Ensamblaje | Cómo se mueve E3 |
 |---|---|---|
-| **B: telescópico 2:1** (oficial desde la v7.12) | `cad/solidworks/CB-000_CitriBot_Ensamblaje_General.SLDASM`, piezas en `11_v7B_Prismatico_Telescopico/` | correa GT2 al tramo intermedio + multiplicador 2:1 al interior |
-| **C: cremallera y piñón** (v7.14) | `cad/solidworks/CB-000C_CitriBot_v7C_Cremallera.SLDASM`, piezas en `14_Prismatico_Alternativas/` | piñón m1 de 18 dientes en el NEMA y cremallera arriba de un solo tubo |
+| **B: telescópico 2:1** (oficial de la v7.12 a la v7.24; alternativa desde la v7.25) | `cad/solidworks/10_Variante_B_Telescopico/CB-000_CitriBot_Ensamblaje_General.SLDASM`, piezas en `10_Variante_B_Telescopico/` | correa GT2 al tramo intermedio + multiplicador 2:1 al interior |
+| **C: cremallera y piñón** (v7.14; la que se está armando) | `cad/solidworks/CB-000C_CitriBot_v7C_Cremallera.SLDASM` (tubo de 30 × 30) y `CB-000T_CitriBot_Cremallera_Tubo31.75.SLDASM` (tubo de 31,75); piezas en `01_Base_J0/`, `03_Hombro_E2_J2/` y `04_Prismatico_E3_J3/` (lo que depende del tubo, en `Tubo_30x30/` o `Tubo_31.75/`) | piñón m1 de 18 dientes en el NEMA y cremallera arriba de un solo tubo |
 
 La BOM principal ([bom/BOM.md](../bom/BOM.md)) y el firmware (40 pasos/mm) son los de B. Scripts: `V7.cs` y `Telescopico.cs` (B), `Alternativas.cs` (C).
 
@@ -47,7 +47,8 @@ La BOM principal ([bom/BOM.md](../bom/BOM.md)) y el firmware (40 pasos/mm) son l
 
 ![CB-450C](../cad/solidworks/06_Imagenes/CB-450C_Prismatico_Cremallera_Solo_mecanismo.png)
 
-- **E3** es un tubo de aluminio 30 × 30 × 2 de **440 mm** que desliza en el canal 31 × 31 de E2.
+- **E3** es un tubo de aluminio 30 × 30 × 2 de **440 mm** que desliza en el canal 31 × 31 de E2. Desde la v7.23 hay también un juego para el tubo de **31,75 × 31,75 × 1,5** (1¼"): `CB-000T` y las carpetas `Tubo_31.75/` de `03_Hombro_E2_J2` y `04_Prismatico_E3_J3` (canal de 32,75; la cremallera, el piñón y el NEMA quedan iguales).
+- **Unión con el 5840 (v7.23)**: E2 va al eje del motor del hombro con el buje CB-311C (a presión en el eje) y 1 × M4 × 14 desde el canal. Antes, nada frenaba a E2 hacia afuera de la torre.
 - **E2-C** (CB-301C) tiene la cola a 377 mm detrás de J2, como la variante A, con una **ranura arriba del canal** para que la cremallera salga por el frente cuando el tubo se estira.
 - **Accionamiento**: NEMA 17 vertical sobre el cubo (placa CB-306) con un **piñón m1 de 18 dientes** (Ø18 primitivo) en el eje. La **cremallera m1** va en 2 tramos de 58 dientes (182,2 mm, entran en la Ender) atornillados arriba del tubo; el largo de cada tramo es un número entero de pasos, así que el diente sigue sin saltos.
 - **Tapón trasero** (CB-403): tapa el tubo y aprieta el final de carrera de J3 (escuadra CB-307 en el fondo del canal, contra la pared trasera de E2). Queda adentro del canal y no se ve desde afuera.
@@ -96,29 +97,37 @@ Solo cambia el eslabón E2 con el prismático (y, en C, el brazo del mástil de 
 |---|---|---|---|
 | Motor paso a paso NEMA 17 | 40 mm, 0,42 N·m, 1,7 A, eje Ø5 (17HS4401) | 1 | CB-505 |
 | Piñón módulo 1 | 18 dientes, agujero 5 mm, con prisionero (o impreso, CB-432C) | 1 | CB-432C |
-| Tubo cuadrado de aluminio | 30 × 30 × 2 mm, **440 mm** | 1 | CB-401 |
+| Tubo cuadrado de aluminio | 30 × 30 × 2 mm, **440 mm**, **o 31,75 × 31,75 × 1,5 (1¼"), 440 mm** con las piezas T (v7.23) | 1 | CB-401 / CB-401T |
 | Pasador de acero | Ø3 × 30 mm | 2 | – |
-| Remache pop o tornillo M3 avellanado | cremallera → tubo, 3 por tramo | 6 | – |
+| Remache pop de cabeza avellanada Ø3,2 (o M3 × 8 avellanado + tuerca) | cremallera → tubo, 3 por tramo. **No de cabeza redonda**: arriba del pie quedan 0,5 mm hasta E2 | 6 | – |
 | Inserto térmico M3 | para PETG, Ø exterior ≈ 4,6 mm, largo 5–6 mm | 4 | – |
 | Tornillo M3 × 6 Allen | motor → placa CB-306 | 4 | – |
 | Tornillo M3 × 10 | placa CB-306 → insertos de E2 | 4 | – |
-| Tornillo M5 + tuerca M5 autoblocante | sujeta la escuadra CB-307 en el agujero de la cola (era el eje de la polea loca de A) | 1 | – |
+| Tornillo M5 × 70 + tuerca M5 autoblocante + 2 arandelas | sujeta la escuadra CB-307: atraviesa la cola de arriba abajo por el agujero que era del eje de la polea loca de A | 1 | – |
+| Tornillo M4 × 14 Allen (DIN 912) + tuerca M4 | E2 → buje CB-311C del eje del 5840, desde el canal (v7.23) | 1 + 1 | – |
+| Prisionero M3 × 6 (opcional) | buje CB-311C → plano del eje del 5840, solo con el motor fuera de la torre | 1 | – |
+| Epoxi de 2 componentes | brida y tapón al tubo; buje CB-311C al eje (opcional) | – | – |
 | Cinta de PTFE adhesiva | canal 31 × 31 | 0,5 m | – |
 | Final de carrera + 2 × M2 × 10 | home de J3 (tubo retraído), en la escuadra CB-307 | 1 | CB-516 |
 | Tubo 20 × 20 × 1,5 de 367 mm + 2 × M5 × 40 + 2 × M4 × 50 con tuercas | brazo del mástil de las cámaras y codo | 1 | CB-163C, CB-165C |
+| Tornillo M3 × 12 avellanado + tuerca M3 | placas de unión de las 3 piezas de E2-C (4 por placa, 4 placas) | 16 | – |
+| Tornillo M3 × 30 avellanado + tuerca M3 | unión de los 2 tramos del tubo impreso (solo si se imprime) | 2 | – |
+| Tornillo M3 × 12 autorroscante avellanado | cremallera → tubo impreso (solo si se imprime; con el de aluminio, remaches) | 6 | – |
 
 **Impreso (PETG)**
 
 | Pieza | Relleno | Notas |
 |---|---|---|
-| CB-301C Eslabón E2 | cubo: ≥ 6 perímetros y 50 %; cola: 3 perímetros y 15 % | 470 mm: 2 tramos (cubo hasta x ≈ −100 + cola) |
+| CB-301C1 + CB-301C2 + CB-301C3 Eslabón E2 en 3 piezas | colas: 4 perímetros y 25 %; cubo: ≥ 6 perímetros y 50 % | 154 + 153 + 163 mm, entran en la Ender 3 V2; se unen con 4 placas CB-308C (impresas al 100 %) y 16 × M3 × 12 avellanados + tuerca, sin pegamento. Con el tubo de 31,75: CB-301T1 + T2 + T3 (iguales por fuera) |
+| CB-311C Buje del eje del 5840 | 100 % | v7.23, para los dos tubos: parado con la tapa sobre la cama; reemplaza a CB-305 |
 | CB-306 Placa soporte del NEMA 17 | 100 % | 62 × 62 × 5 |
 | CB-431C Cremallera (×2) | 100 % | de costado |
 | CB-432C Piñón | 100 % | si no se compra |
-| CB-403 Tapón trasero | 100 % | |
-| CB-402 Brida de E3 | 100 % en el tapón | |
+| CB-403 Tapón trasero | 100 % | con el tubo de 31,75: CB-403T |
+| CB-402 Brida de E3 | 100 % en el tapón | con el tubo de 31,75: CB-402T |
 | CB-307 Escuadra del final de J3 | ≥ 4 perímetros | |
 | CB-165C Codo del mástil | 40 % | |
+| CB-401P1 + CB-401P2 Tubo de E3 impreso | – | **ya no se usa** (v7.25: está en `_basurero/`, se usa el de aluminio). Era la opción impresa en lugar del de aluminio: 250 + 210 mm, acostados con la cara de la cremallera abajo; unión con 2 × M3 × 30 avellanados + tuerca, al ras (sin pegamento); ≈ 1,5 mm de flecha en la ventosa con J3 extendido y 0,5 kg |
 
 ### 4.2 B: telescópico
 
@@ -168,21 +177,28 @@ Solo cambia el eslabón E2 con el prismático (y, en C, el brazo del mástil de 
 
 ## 5. Montaje
 
-El hombro (5840, buje CB-305, AS5600, tapa CB-303 e imán CB-232) se arma igual que en la v6: pasos 6, 9 y 10 de [cad/solidworks/README.md](../cad/solidworks/README.md#8-secuencia-de-montaje-sugerida).
+El hombro (5840, AS5600, tapa CB-303 e imán CB-232) se arma igual que en la v6: pasos 6, 9 y 10 de [cad/solidworks/README.md](../cad/solidworks/README.md#8-secuencia-de-montaje-sugerida). En B, E2 va al eje del 5840 con el buje CB-305; en C, con el buje CB-311C y un M4 (v7.23, pasos 2 y 3 de §5.1).
 
 ### 5.1 C: cremallera
 
-1. **E2.** Pegá los 2 tramos de CB-301C. Colocá los **4 insertos M3** en la base del motor (soldador a ≈ 220 °C). Pegá la cinta de PTFE en el canal.
-2. **Motor.** Atornillá el NEMA 17 a la placa CB-306 con 4 × M3 × 6 desde abajo: las cabezas quedan en el cajeado. El conector del motor apunta hacia la cola.
-3. **Piñón.** Entralo por el frente del canal, subilo a la ranura y llevalo debajo del agujero del motor, con el cubo hacia arriba.
-4. **Motor a E2.** Bajá el motor con la placa, pasando el eje por el piñón, y atornillá la placa con 4 × M3 × 10. Dejá la cara de abajo de los dientes a **28 mm de la cara del motor** (y = 19 en E2) y apretá el prisionero sobre el plano del eje.
-5. **Final de carrera de J3.** Escuadra CB-307 sobre el piso del canal, contra la pared trasera, sujeta con el M5 vertical de la cola; switch con 2 × M2 × 10 y cables por el paso Ø6 de la pared trasera.
-6. **Tubo.** Cortalo a 440 mm. Perforá Ø3 a 10 mm de cada punta, de arriba hacia abajo. Pegá la brida CB-402 y el tapón CB-403 con epoxi y clavá los pasadores Ø3 × 30 al ras.
-7. **Cremallera.** Apoyá los 2 tramos arriba del tubo, seguidos y a tope (el primero empieza 15 mm delante de la punta trasera), alineados contra una regla. Marcá y perforá los 6 agujeros y fijalos con remaches o M3 avellanados. Pasá un dedo por la unión: el diente no tiene que tener escalón.
-8. Meté el tubo por el frente de E2 hasta el fondo (home): la cremallera pasa por la ranura y engrana con el piñón. Girá el piñón a mano: el tubo tiene que ir y volver sin saltos en los 340 mm.
-9. **Herramienta.** Horquilla CB-601 a la brida con 4 × M5 × 25 + tuerca.
-10. **Firmware:** **56,6 pasos/mm** a 1/16 de micropaso (3200 / 56,55). Probar primero a 50 mm/s.
-11. **Cámaras:** brazo CB-163C sobre el tablero (2 × M5 pasantes en x −80 y −140, y = 115 del marco del árbol), codo CB-165C en la punta y el mástil de siempre en el codo (ver [cad/solidworks/README.md §6.19](../cad/solidworks/README.md)).
+Sirve para los dos tubos: 30 × 30 × 2 (`CB-301C1/C2/C3`, `CB-402`, `CB-403`) o 31,75 × 31,75 × 1,5 (`CB-301T1/T2/T3`, `CB-402T`, `CB-403T`, v7.23). Lo demás es igual.
+
+1. **E2.** Uní las 3 piezas con las 4 placas CB-308C, una a cada lado de cada corte: meté las tuercas M3 en las ranuras de arriba y de abajo (quedan frente a los agujeros), apoyá la placa con los avellanados hacia afuera y atornillá los 4 × M3 × 12 de cada placa. Antes de apretar del todo, pasá el tubo por el canal para que las piezas queden alineadas. Colocá los **4 insertos M3** en la base del motor (soldador a ≈ 220 °C). Pegá la cinta de PTFE en el canal.
+2. **Buje del 5840 (CB-311C).** Meté una tuerca M4 por la ranura del costado del buje. Calzá el buje en el eje del 5840, con el plano del agujero sobre el plano del eje, y empujalo hasta que la punta del eje toque la tuerca: entra a presión.
+   - Para que quede permanente, poné un poco de epoxi en el agujero antes de empujarlo y limpiá lo que salga abajo: no tiene que llegar al buje del motor.
+   - Con el motor fuera de la torre podés sumar un prisionero M3 × 6 sobre el plano del eje: roscá M3 el piloto del costado y apretalo con traba-roscas. Con el motor en la torre ese piloto no se alcanza y no hace falta.
+   - El buje pasa por el asiento Ø18,3 de la torre: el motor se mete y se saca con el buje puesto (2 × M4 × 10 desde afuera).
+3. **E2 al 5840.** Calzá E2 en el buje (asiento doble D) hasta que apoye en la tapa del buje. Sin la tapa CB-303 y sin el tubo, pasá **1 × M4 × 14 Allen** por la ventana del AS5600 y por el canal hasta la tuerca del buje, y apretalo firme (llave Allen de 3 larga). Si E2 toca el aro de la torre antes de apoyar en el buje, poné arandelas finas entre el buje y E2. Después van el AS5600, la tapa CB-303 (3 × M3 × 10) y el imán CB-232, como en la v6.
+4. **Motor del prismático.** Atornillá el NEMA 17 a la placa CB-306 con 4 × M3 × 6 desde abajo: las cabezas quedan en el cajeado. El conector del motor apunta hacia la cola.
+5. **Piñón.** Entralo por el frente del canal, subilo a la ranura y llevalo debajo del agujero del motor, con el cubo hacia arriba.
+6. **Motor a E2.** Bajá el motor con la placa, pasando el eje por el piñón, y atornillá la placa con 4 × M3 × 10. Dejá la cara de abajo de los dientes a **28 mm de la cara del motor** (y = 19 en E2) y apretá el prisionero sobre el plano del eje.
+7. **Final de carrera de J3.** Escuadra CB-307 sobre el piso del canal, contra la pared trasera, sujeta con un **M5 × 70** que atraviesa la cola de arriba abajo (arandelas y tuerca autoblocante abajo); switch con 2 × M2 × 10 y cables por el paso Ø6 de la pared trasera.
+8. **Tubo.** Si es el impreso (solo 30 × 30): uní los 2 tramos con la espiga y los 2 × M3 × 30 avellanados (tuerca en el hexágono), atornillá la cremallera con los 6 autorroscantes y seguí con la brida y el tapón como abajo. Si es de aluminio: cortalo a 440 mm y perforá Ø3 a 10 mm de cada punta, de arriba hacia abajo. Pegá la brida (CB-402 o CB-402T) y el tapón (CB-403 o CB-403T) con epoxi y clavá los pasadores Ø3 × 30 (en el de 31,75 quedan 0,9 mm hundidos de cada lado).
+9. **Cremallera.** Apoyá los 2 tramos arriba del tubo, seguidos y a tope (el primero empieza 15 mm delante de la punta trasera), alineados contra una regla, con el borde del pie del lado de la torre a 0,5 mm del costado del tubo de 30 (a 1,4 mm en el de 31,75). Marcá y perforá los 6 agujeros y fijalos con **remaches pop de cabeza avellanada Ø3,2** o M3 avellanados con tuerca adentro del tubo: arriba del pie quedan 0,5 mm hasta E2 y una cabeza redonda choca. Pasá un dedo por la unión: el diente no tiene que tener escalón.
+10. Meté el tubo por el frente de E2 hasta el fondo (home): la cremallera pasa por la ranura y engrana con el piñón. Girá el piñón a mano: el tubo tiene que ir y volver sin saltos en los 340 mm.
+11. **Herramienta.** Horquilla CB-601 a la brida con 4 × M5 × 25 + tuerca.
+12. **Firmware:** **56,6 pasos/mm** a 1/16 de micropaso (3200 / 56,55). Probar primero a 50 mm/s.
+13. **Cámaras:** brazo CB-163C sobre el tablero (2 × M5 pasantes en x −80 y −140, y = 115 del marco del árbol), codo CB-165C en la punta y el mástil de siempre en el codo (ver [cad/solidworks/README.md §6.19](../cad/solidworks/README.md)).
 
 ### 5.2 B: telescópico
 
@@ -247,6 +263,7 @@ Hoy el hombro ya es direct drive en un sentido: el eje del 5840 entra directo en
 - Medir el torque real del 5840 (§6): con B pide 44 kg·cm de pico.
 - B: imprimir primero el telescopio (intermedio + interior + buje) y probar el juego antes de imprimir E2.
 - C: imprimir primero un tramo de cremallera y el piñón y probar el engrane sobre el tubo antes de imprimir E2-C.
+- C (v7.23): medir el tubo que se compre (30 × 30 o 31,75 × 31,75) antes de imprimir E2, e imprimir primero el buje CB-311C para probarlo en el eje del 5840. Revisión de las piezas por imprimir: [cad/imprimir/README.md](../cad/imprimir/README.md#antes-de-imprimir-qué-revisar-v723).
 - Modelar las placas de apriete de las correas de B.
 - `control/torques.py` modela la variante A (mismo tubo y misma cola que C: ≈ 39 kg·cm); para B vale el 44 de §1.
 - `CB-001` (brazo solo) tiene el telescópico; su exportación a Simscape está en `simulink/brazo_telescopico`.

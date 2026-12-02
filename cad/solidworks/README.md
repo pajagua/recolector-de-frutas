@@ -10,21 +10,25 @@ Combina cuatro fuentes:
 | Base y articulación 1 (cintura, J1) | **BCN3D Moveo** (`Desktop\BCN3D-Moveo-master`) | tablero y patas, lazy susan (`Rotary Plate`), plato dentado `1M1B`, eje M8, tornillería |
 | Eslabón de cintura (torre) | **Diseño del usuario** `Desktop\2M1D.STEP` | Torre `2M1D` (derivada de `E1` del Rx-rcp-003), adaptada al motor 5840 |
 | Hombro (J2) | **Rx-rcp-003** (`Proyecto\3D\Rx-rcp-003`) | cubo de `E2` |
-| Prismático (J3), v7B (oficial desde la v7.12) | **Diseño nuevo** (`08_Scripts_API_SolidWorks\V7.cs`, `Tele.cs`) | E2 con manga corta, telescopio 2:1 de dos tubos de aluminio (30 × 30 y 20 × 20), brida, tapones, bujes y pinzas impresos, NEMA 17 + correas GT2 |
-| Prismático (J3), cremallera (alternativa, v7.14) | **Diseño nuevo** (`Alternativas.cs`) | E2-C de 470 mm, un tubo 30 × 30 de 440 mm con 2 tramos de cremallera m1, piñón de 18 dientes en el NEMA 17; mástil de las cámaras detrás del tablero |
+| Prismático (J3), v7B telescópico (oficial de la v7.12 a la v7.24; alternativa desde la v7.25) | **Diseño nuevo** (`08_Scripts_API_SolidWorks\V7.cs`, `Tele.cs`) | E2 con manga corta, telescopio 2:1 de dos tubos de aluminio (30 × 30 y 20 × 20), brida, tapones, bujes y pinzas impresos, NEMA 17 + correas GT2 |
+| Prismático (J3), cremallera (v7.14; el que se está armando) | **Diseño nuevo** (`Alternativas.cs`) | E2-C de 470 mm (en 3 piezas), un tubo de 440 mm (30 × 30 × 2 o 31,75 × 31,75 × 1,5) con 2 tramos de cremallera m1, piñón de 18 dientes en el NEMA 17; mástil de las cámaras detrás del tablero |
 | Herramienta | **Diseño del usuario** (`09_Herramienta\Ensamblaje.step`) | horquilla U, porta-servo, caja de torsión, 2 × MG996R, polea, eje hueco, rodamientos, ventosa |
-| Electrónica | **Modelos del usuario** (`Cambios\`) | Arduino Mega 2560, RAMPS 1.4, A4988, Sabertooth 2x60, AS5600 |
+| Electrónica | **Modelos del usuario** (`Cambios\`) y modelos simples nuevos | Arduino Mega 2560, RAMPS 1.4, A4988, AS5600; Sabertooth 2x25, PCA9685, UBEC 6 V, microswitch y C270 (nuevos) |
 
 Motores:
 - **Cintura J1**: motorreductor **37D 90:1 con encoder 64 CPR** (37Dx70.1L), con la correa T5 del BCN3D.
 - **Hombro J2**: motorreductor sinfín-corona **5840** (12 V, 12 rpm) en *direct drive*, con un **AS5600** que mide el ángulo real de E2. Modelado según el plano del vendedor (§6.2).
-- **Prismático J3** (v7B, telescópico 2:1): **NEMA 17** vertical sobre el cubo de E2 (placa CB-306) con **correa GT2** (polea de 20 dientes) que mueve el tramo intermedio 40 mm por vuelta; un multiplicador 2:1 lleva el tramo interior (E3) al doble: **80 mm por vuelta en la brida**. Driver A4988. Carrera **340 mm** (170 + 170): con la ventosa alineada con el brazo, el labio va de 227.8 a 567.8 mm del eje J2 y cubre la esfera de trabajo ([docs/espacio_de_trabajo.md](../../docs/espacio_de_trabajo.md)). Detalle y montaje: [docs/v7_prismatico.md](../../docs/v7_prismatico.md) §3 y §5.2.
+- **Prismático J3** (cremallera, el que se está armando): **NEMA 17** vertical sobre el cubo de E2 (placa CB-306) con un **piñón m1 de 18 dientes** que mueve las 2 cremalleras atornilladas arriba del tubo: π × 18 = **56,5 mm por vuelta**. Driver A4988. Carrera **340 mm**.
+- **Prismático J3 de la variante B** (alternativa, telescópico 2:1): **NEMA 17** vertical sobre el cubo de E2 (placa CB-306) con **correa GT2** (polea de 20 dientes) que mueve el tramo intermedio 40 mm por vuelta; un multiplicador 2:1 lleva el tramo interior (E3) al doble: **80 mm por vuelta en la brida**. Driver A4988. Carrera **340 mm** (170 + 170): con la ventosa alineada con el brazo, el labio va de 227.8 a 567.8 mm del eje J2 y cubre la esfera de trabajo ([docs/espacio_de_trabajo.md](../../docs/espacio_de_trabajo.md)). Detalle y montaje: [docs/v7_prismatico.md](../../docs/v7_prismatico.md) §3 y §5.2.
 
-Todo está hecho en **SolidWorks 2026** (plantillas Z-arriba). Archivo principal:
-**`CB-000_CitriBot_Ensamblaje_General.SLDASM`**.
-Desde la v7.12 tiene el **prismático telescópico (variante B)**. El otro diseño final es **`CB-000C_CitriBot_v7C_Cremallera.SLDASM`**: un solo tubo movido por **cremallera y piñón**, con el mástil de las cámaras fuera del barrido de la cola (§6.19). La variante A (correa) se borró en la v7.15; está en el historial de git.
+Todo está hecho en **SolidWorks 2026** (plantillas Z-arriba). Archivos principales, en esta carpeta:
 
-![Conjunto (prismático telescópico)](06_Imagenes/CB-000_trimetric.png)
+- **`CB-000C_CitriBot_v7C_Cremallera.SLDASM`**: el diseño que se está armando, un solo tubo de **30 × 30 × 2** movido por **cremallera y piñón**, con el mástil de las cámaras fuera del barrido de la cola (§6.19).
+- **`CB-000T_CitriBot_Cremallera_Tubo31.75.SLDASM`** (v7.23): el mismo para el tubo de aluminio de **31,75 × 31,75 × 1,5** (1¼"), el que se consigue (§6.20).
+
+La **variante B** (prismático telescópico 2:1, oficial de la v7.12 a la v7.24) queda como alternativa en `10_Variante_B_Telescopico\CB-000_CitriBot_Ensamblaje_General.SLDASM`. La variante A (correa) se borró en la v7.15; está en el historial de git. Lo que ya no se usa está en `_basurero\`, en la raíz del repo (§5).
+
+![Conjunto (cremallera)](06_Imagenes/CB-000C_trimetric.png)
 
 ---
 
@@ -37,6 +41,15 @@ Desde la v7.12 tiene el **prismático telescópico (variante B)**. El otro dise�
 | **v3 (2026-10-17)** | **Sin errores ni advertencias** en el ensamblaje: venían de los modelos de electrónica. Arduino Mega reconvertido a sólido sin historial; Sabertooth importado desde su STEP. **RAMPS reemplazada por el STEP** `Shield Ramps 1.4.stp` (en lugar del STL) y A4988 en su zócalo real. El soporte CB-232 y el AS5600 quedan como en v2. |
 | **v4 (2026-10-17)** | **Herramienta agregada** (CB-600, desde `09_Herramienta\Ensamblaje.step`) en el extremo de E3, como un bloque rígido dentro de CB-400. |
 | **v5 (2026-10-17)** | **Colores realistas en los componentes comprados** (las piezas impresas no se tocaron): tornillos Allen pavonados, tuercas y arandelas cincadas, rodamientos de acero, polea de aluminio, imán niquelado, Sabertooth con PCB verde, disipador de aluminio y condensadores negros, AS5600 azul, ventosa de goma negra con racor metálico, MG996R negros, horns de aluminio. La RAMPS, el Mega, el A4988, el NEMA 14 y los motores 37D/5840 ya tenían colores realistas. |
+| **v7.25 (2026-12-02)** | **Carpetas reorganizadas por subsistema** (lo pidió el usuario). Cada pieza está en la carpeta de su eslabón: lo del hombro en `03_Hombro_E2_J2`, lo del prismático en `04_Prismatico_E3_J3` y lo de la base (también el mástil de la cremallera) en `01_Base_J0`; lo que depende del tubo, en `Tubo_30x30\` o `Tubo_31.75\`, y las piezas de prueba en `03_Hombro_E2_J2\Pruebas\`. Se vaciaron y borraron `11_v7B_Prismatico_Telescopico`, `13_Brazo_Solo`, `14_Prismatico_Alternativas` y `15_Cremallera_Tubo_31.75`. La **variante B** (telescópica) queda como alternativa en `10_Variante_B_Telescopico\`, con sus subcarpetas por subsistema (con CB-000, CB-100, CB-150, CB-151, CB-305 y el brazo solo CB-001). **Lo que ya no se usa** pasó a `_basurero\`, en la raíz del repo y con la misma ruta, para decidir qué borrar: CB-131, CB-141, CB-142, CB-510, CB-617, el tubo impreso CB-401P1/P2 y los STEP de la v7.16 (viejos). Las referencias de los ensamblajes se corrigieron con `ReplaceReferencedDocument` sobre los archivos cerrados (67 referencias, sin fallos). Verificado: CB-000C, CB-000T, CB-000 y CB-001 (B), CB-450C y CB-450B, 140 documentos sin problemas. Los STL de `cad/imprimir` tienen la misma estructura. Los scripts de `08_Scripts_API_SolidWorks` siguen con las rutas viejas (§10). |
+| **v7.24 (2026-12-02)** | **Montaje en el tablero, rehecho (el tablero todavía no está cortado).** **Motor de J1**: el soporte CB-131 (dos paredes y 4 × M4 en colisas que solo sostenían por roce) pasa a ser un **carro cerrado CB-132** (60 × 64 × 60, paredes de 5) que corre en 4 colisas de 10 mm con 4 × M5 al tablero, más un **tope fijo CB-133** con un tornillo M5 × 30 empujador y contratuerca: la correa tira del carro hacia J1 y el tornillo lo sostiene a compresión. Distancia entre ejes de 138,4 a 148,4 mm (correas T5 cerradas de 590 a 605). Motor con 6 × M3 × 6 en cajeados de 2 mm (la cabeza ya no queda a 0,3 del cubo de la polea). **Electrónica**: caja cerrada **CB-143** con tapa **CB-144** (196 × 100 × 68) para el Mega + RAMPS (A4988), el **Sabertooth 2x25** (el del laboratorio, modelo simple CB-518, agujeros de 44,45 × 57,15), el PCA9685 y el **UBEC 6 V** (CB-519, con precinto); 4 × M4 al tablero desde adentro, USB y jack del Mega por −x, mazo del brazo por +y con 2 anclajes de precintos, 12 V por −y, cables del motor de J1 y del final de J0 por un paso en el piso. Separadores del Mega con el **patrón oficial de agujeros**: el modelo CB-507 está agrandado ≈ 4 % y sus agujeros no coinciden con el Mega real (la bandeja vieja CB-141 seguía al modelo). Ya no se usan CB-131, CB-141, CB-142 ni el modelo del Sabertooth 2x60 (CB-510). **Tablero CB-111**: agujeros nuevos (ranura del motor, 6 × M5 del carro y del tope, 4 × M4 y paso de cables de la caja, 2 × M5 del brazo del mástil de la cremallera); se sacaron los del soporte viejo, la bandeja y CB-142, y de CB-100 y CB-100C la tornillería del soporte viejo. Verificado: CB-000, CB-000C y CB-000T con 0 problemas; interferencias de la base solo de roscas modeladas y del modelo del Mega. Script `Base723.cs` (modos `motor`, `caja`, `modelos`, `tablero`, `asmMotor`, `asmCaja`, `arreglos`). |
+| **v7.23 (2026-12-02)** | **Unión del 5840 con E2 que no se sale, y E2 para un tubo de 31,75 × 31,75 × 1,5 (1¼").** El cubo de E2 colgaba del eje del 5840 solo por el roce del buje en D (CB-305, pegado en un cuello de 1,6 mm de pared): nada lo frenaba hacia afuera de la torre. En el diseño con cremallera, un buje nuevo **CB-311C** (doble D de Ø17,6: pasa por el asiento Ø18,3 de la torre junto con el motor) entra a presión en el eje D8 hasta que la punta toca la tuerca M4 que lleva adentro; E2 se calza encima (cuello relleno a Ø29 con asiento doble D) y se aprieta con **1 × M4 × 14 desde el canal**, que se mete por la ventana del AS5600 antes de la tapa y del tubo. Piloto opcional para un prisionero M3 sobre el plano del eje (solo con el motor fuera de la torre); admite epoxi. La torre y el motor no cambian. Cambiaron `CB-301C`, `CB-301C3` y `CB-300C` (CB-305 → CB-311C). **Tubo de 31,75**: carpeta nueva `15_Cremallera_Tubo_31.75` con `CB-301T` (canal de 32,75; la cara de arriba del tubo queda en y 15, así que la cremallera, el piñón, el NEMA y la placa no cambian), sus 3 piezas `CB-301T1/T2/T3`, el tubo `CB-401T`, la brida `CB-402T` (la placa no se mueve; el tapón de 28,5 baja 0,875) y el tapón `CB-403T` (sin la pinza de la correa de la variante A), más `CB-300T`, `CB-400T` y `CB-000T`. Verificado: CB-000C y CB-000T con 0 problemas (237 componentes, 7 relaciones); en un ensamblaje temporal con la torre y el 5840, sin choques nuevos en q3 = 0, 169,6 y 339,3 (solo roscas modeladas, el home de J3 y 0,01 mm³ entre dientes). Script `Alternativas.cs` (modos `bujeJ2`, `unionJ2`, `piezasT`, `asmT`, `verT`, `verC2`, `fotosV723`). |
+| **v7.22 (2026-11-26)** | **Adaptador del hombro para el banco** `CB-310C`: el cubo de J2 de E2-C (disco r 29: buje del 5840, cara y ventana de la tapa CB-303) con el lugar del banco CB-309C arriba de y 5. Banco + adaptador = el cubo de prueba en 2 impresiones, para probar J2 con el piñón y la cremallera. Se unen con 4 × M3 × 20 desde abajo a insertos en el piso del banco; el banco suma esos agujeros y un rebaje para la espiga de la tapa. Sin choques nuevos con la tapa, el AS5600, el switch de J2, el buje, el eje, la placa, el NEMA, el piñón ni la cremallera. Script `Alternativas.cs` (modos `pruebaHombro`, `verHombro`, `asmPiezas:`, `info:`). |
+| **v7.21 (2026-11-26)** | **Banco de prueba del piñón y la cremallera** `CB-309C`: el tramo del cubo de E2-C con el asiento del NEMA (x −95 … −21), con el canal del tubo lleno hasta y 15 (la cara de arriba del tubo) para que una cremallera suelta corra por su ranura y engrane con el piñón a la misma distancia que en el brazo. Para probar el NEMA, el piñón y la cremallera solos, con 111 cm³ (110 desde la v7.22). Sin choques con la placa, el NEMA ni la cremallera en 3 posiciones (solo el contacto de los dientes, 0,01 mm³). Script `Alternativas.cs` (modos `pruebaPinon`, `verPinon`, `asmBanco`). |
+| **v7.20 (2026-11-25)** | **Pieza de prueba del mecanismo** `CB-301C3P`: el cubo de E2-C aligerado (con el cubo de J2 para montarlo en el 5840, sin los lóbulos de afuera, con ventanas) para probar el montaje del NEMA, el piñón, la cremallera y el tubo y mover J2 con mucho menos material (47 % del volumen). Sin choques en q3 = 0, 170 y 340. Script `Alternativas.cs` (modos `pruebaCubo`, `verPrueba`). |
+| **v7.19 (2026-11-25)** | **Uniones de E2-C con placas laterales.** La v7.18 ponía M3 × 40 a lo largo de E2 con la cabeza en un bolsillo de 7 mm: no se podían meter ni apretar (lo notó el usuario). Ahora cada corte lleva una placa CB-308C de 4 mm a cada lado (4 en total) con 4 × M3 × 12 avellanados perpendiculares a la cara; la tuerca entra por una ranura que se abre arriba o abajo de E2. Todo se arma desde afuera. Las placas no tocan E2, el tubo, la brida ni el tapón en q3 = 0, 170 y 340 (ensamblaje temporal). Por geometría, quedan a ≥ 19 mm del plano de la torre y a ≥ 9 mm del brazo del imán CB-232 en todo el rango de J2. Script `Alternativas.cs placasE2`. |
+| **v7.18 (2026-11-25)** | **E2-C en 3 piezas atornilladas** para la Ender 3 V2: `CB-301C1` (cola trasera, 154 mm), `CB-301C2` (cola del medio, 153) y `CB-301C3` (cubo del hombro, 163). Cortes en la cola lisa (x −303 y −150), cada uno con 4 × M3 × 40 + tuerca en bolsillos abiertos arriba y abajo, y un rebaje de 1 mm en el canal; las 3 piezas suman el volumen de CB-301C. **Unión del tubo impreso con tornillos** en lugar de epoxi: 2 × M3 × 30 avellanados con tuerca hundida, al ras. Sin choques nuevos en q3 = 0, 170 y 340. Imagen `06_Imagenes/CB-301C_piezas_impresas_trimetric.png`. Script `Alternativas.cs` (modos `partirE2`, `tuboImp`, `fotoPiezas`); `PB.cs` suma `ExtrudeDraft` (avellanados) y `Hex`. |
+| **v7.17 (2026-11-25)** | **Tubo de E3 impreso** para el diseño con cremallera, en lugar de comprar el perfil de aluminio: `CB-401P1` + `CB-401P2` (250 + 210 mm, entran en la Ender 3 V2), mismo exterior que CB-401, paredes de 4 mm, espiga de unión y resaltes para los tornillos de la cremallera. Sin choques en q3 = 0, 170 y 340 (ensamblaje temporal). Flecha estimada en la ventosa con 0,5 kg y J3 extendido: ≈ 1,5 mm (aluminio: 0,06). Script `Alternativas.cs` (modos `tuboImp`, `verTuboImp`). |
 | **v7.16 (2026-11-19)** | **STEP para versiones anteriores de SolidWorks** (los compañeros con SolidWorks 2021 no pueden abrir archivos de 2026): `07_STEP\CB-000C_CitriBot_v7C_Cremallera.step` y `07_STEP\CB-450C_Prismatico_Cremallera_Solo.step`, STEP AP214 con colores y árbol de subensamblajes, importados de vuelta en SolidWorks sin errores (§1). Scripts `ExportStep.cs`, `VerStep.cs` y `PoseShot.cs archivo=`. |
 | **v7.15 (2026-11-17)** | **Limpieza: quedan solo los dos diseños finales**, el telescópico (`CB-000`) y el de cremallera (`CB-000C`). Se borraron la variante A (`CB-000A`, CB-300, CB-301, CB-400, correa CB-514, sus imágenes y su STL de E2), el prismático de cable (CB-450D y sus piezas), `12_Pruebas` (CB-158, CB-159, CB-211, Body1/2), `cad/herramienta` (la `.scad` vieja), `simulink/brazo` y `matlab/CB_001_Brazo_Solo.slx` (exportación de A), `docs/prismatico_opciones.md`, `docs/montaje_prismatico.md` y los scripts `J3Largo.cs`, `Alcance.cs`, `Hombro5840.cs`, `Promote.cs` y `Bola.cs`. Siguen en el historial de git. **CB-000C** (robot completo con la cremallera): copia de la A con `CB-300C` (E2-C, piñón, sin poleas ni correa), `CB-400C` (tubo con 2 tramos de cremallera), `CB-100C` y `CB-150C` (cámaras atrás, §6.19). **Final de carrera de J2** en los dos diseños, sin tocar la cintura: switch CB-516 en una oreja nueva de la tapa CB-303, apretado por el brazo del imán CB-232 con J2 = +45° (§6.17). El final de J3 de la cremallera es el de la A (CB-307 dentro del canal de E2). Verificado: CB-000C con 7 relaciones sin errores; barrido de J1 cada 15° con J2 −45°, 0° y +45° y q3 0 y 340: sin choques con q3 = 0 en toda la vuelta, y con q3 = 340 solo de +150° a −165° (apuntando hacia atrás, contra el mástil). Script `Alternativas.cs` (modos `copiarC`, `armarC`, `camC`, `finJ2`). |
 | **v7.14 (2026-11-17)** | **Dos prismáticos más, solos, para comparar** (`14_Prismatico_Alternativas`), los dos sobre la variante A (un tubo de 440 mm, NEMA 17 vertical en el cubo de E2) y sin tocar los archivos de A ni de B. **C · cremallera y piñón** (`CB-450C_Prismatico_Cremallera_Solo`): piñón m1 de 18 dientes (Ø18 primitivo, 56.5 mm por vuelta) en el eje del NEMA, en el lugar de la polea GT2; 2 tramos de cremallera m1 de 58 dientes (182.2 mm, entran en la Ender) atornillados arriba del tubo; E2-C (`CB-301C`) = copia de CB-301 con una ranura para que la cremallera salga por el frente. **D · cable con tambor** (`CB-450D_Prismatico_Cable_Solo`): tambor Ø13 × 13 en el eje del NEMA, polea acanalada Ø13 en la cola (en el lugar de la polea loca, pestañas Ø18) y cable Ø1 con los dos extremos en la pinza del tapón CB-403; E2 sin cambios. Cada uno con su relación cremallera-piñón (el piñón o el tambor gira con el tubo) y su estudio de movimiento (`Movimiento_cremallera`, `Movimiento_cable`: 0 → 340 mm en 5 s, ida y vuelta). Verificado en 0, 170 y 340 mm: D sin choques; C solo con 0.01–0.05 mm³ entre los dientes (el perfil de evolvente es una poligonal). Script `Alternativas.cs`. Comparación y referencias: [docs/prismatico_alternativas.md](../../docs/prismatico_alternativas.md). |
@@ -61,12 +74,10 @@ Desde la v7.12 tiene el **prismático telescópico (variante B)**. El otro dise�
 ## 1. Cómo abrirlo
 
 1. Copiá o mové **siempre la carpeta `CitriBot_Ensamblaje` completa**. Las referencias son internas: ningún archivo apunta a las carpetas originales del BCN3D, del Rx-rcp-003 ni a `Cambios\`.
-2. Abrí `CB-000_CitriBot_Ensamblaje_General.SLDASM`. Si SolidWorks pregunta por referencias, elegí la carpeta `CitriBot_Ensamblaje`.
-3. Los eslabones son subensamblajes **rígidos**; las articulaciones son relaciones de posición en el ensamblaje general. Para mover el brazo, arrastrá la torre (J1), el eslabón E2 (J2) o el eslabón E3 (J3). En el telescópico el tramo intermedio (CB-410B) y el interior (CB-400B) tienen relaciones de límite separadas: para moverlo a mano, llevá el intermedio a la mitad de q3.
-4. **Con una versión de SolidWorks anterior a la 2026** (por ejemplo 2021), o con Fusion 360, FreeCAD u otro CAD: los `.SLDPRT`/`.SLDASM` están guardados en SolidWorks 2026 y **no se abren en versiones anteriores**. SolidWorks 2026 solo puede guardar como versión anterior hasta 2 versiones atrás (2025 y 2024, desde *Archivo → Guardar como → versión anterior*). Para 2021 y cualquier otro programa están los **STEP AP214** de `07_STEP\` (v7.16, conservan el árbol de subensamblajes, las posiciones y los colores; no traen relaciones de posición ni operaciones, así que las piezas no se pueden mover como articulaciones ni editar sus cotas):
-   - `CB-000C_CitriBot_v7C_Cremallera.step`: el robot completo con la cremallera, con J1 apuntando al árbol, J2 horizontal y J3 retraído (103 MB; en SolidWorks 2026 tarda ≈ 9 min en importarse, por los modelos de la electrónica). Probado: 238 componentes, 216 piezas, las mismas que el `.SLDASM`.
-   - `CB-450C_Prismatico_Cremallera_Solo.step`: el mecanismo de cremallera y piñón solo (2.3 MB, 11 componentes).
-   - `CB-000_CitriBot_Ensamblaje_General.step`: exportado antes de la v7.12; tiene la variante A, ya borrada. Hay que volver a exportarlo con el telescópico.
+2. Abrí `CB-000C_CitriBot_v7C_Cremallera.SLDASM` (tubo de 30 × 30) o `CB-000T_CitriBot_Cremallera_Tubo31.75.SLDASM` (tubo de 31,75). La variante B está en `10_Variante_B_Telescopico\CB-000_CitriBot_Ensamblaje_General.SLDASM`. Si SolidWorks pregunta por referencias, elegí la carpeta `CitriBot_Ensamblaje`.
+3. Los eslabones son subensamblajes **rígidos**; las articulaciones son relaciones de posición en el ensamblaje general. Para mover el brazo, arrastrá la torre (J1), el eslabón E2 (J2) o el eslabón E3 (J3). En el telescópico (variante B) el tramo intermedio (CB-410B) y el interior (CB-400B) tienen relaciones de límite separadas: para moverlo a mano, llevá el intermedio a la mitad de q3.
+4. **Con una versión de SolidWorks anterior a la 2026** (por ejemplo 2021), o con Fusion 360, FreeCAD u otro CAD: los `.SLDPRT`/`.SLDASM` están guardados en SolidWorks 2026 y **no se abren en versiones anteriores**. SolidWorks 2026 solo puede guardar como versión anterior hasta 2 versiones atrás (2025 y 2024, desde *Archivo → Guardar como → versión anterior*). Para 2021 y cualquier otro programa hay que exportar **STEP AP214** (conservan el árbol de subensamblajes, las posiciones y los colores; no traen relaciones de posición ni operaciones, así que las piezas no se pueden mover como articulaciones ni editar sus cotas) con `PoseShot.cs` (`archivo=<ruta.step>`, en cualquier pose) o `ExportStep.cs` (§10).
+   - Los STEP de la v7.16 (`CB-000C_CitriBot_v7C_Cremallera.step`, 103 MB, ≈ 9 min para importarse en SolidWorks 2026; `CB-450C_Prismatico_Cremallera_Solo.step`; `CB-000_CitriBot_Ensamblaje_General.step`, con la variante A) quedaron viejos: no tienen los cambios de la v7.17 a la v7.24. Desde la v7.25 están en `_basurero\cad\solidworks\07_STEP\`. Hay que volver a exportarlos.
    En SolidWorks 2021: *Archivo → Abrir*, tipo **STEP AP203/214/242 (*.step)**; arma un ensamblaje con una pieza por componente.
 
 > La RAMPS (`CB-508`) viene del STEP `Shield Ramps 1.4.stp`. El cuerpo principal de ese STEP no forma un sólido válido, así que SolidWorks lo importa como **superficie**: se ve bien, pero no entra en el cálculo de interferencias ni de masa.
@@ -77,25 +88,34 @@ Desde la v7.12 tiene el **prismático telescópico (variante B)**. El otro dise�
 
 ```
 CitriBot_Ensamblaje\
-├─ CB-000_CitriBot_Ensamblaje_General.SLDASM   ← ensamblaje general (abrir este)
-├─ CB-000C_CitriBot_v7C_Cremallera.SLDASM     ← el otro diseño final: prismático con cremallera y piñón
+├─ CB-000C_CitriBot_v7C_Cremallera.SLDASM        ← diseño con cremallera, tubo de 30 × 30 × 2 (abrir este)
+├─ CB-000T_CitriBot_Cremallera_Tubo31.75.SLDASM  ← el mismo con el tubo de 31,75 × 31,75 × 1,5 (v7.23)
 ├─ README.md
-├─ 01_Base_J0\              eslabón 0 (fijo): tablero y patas, lazy susan fija, motor J1, electrónica, mástil de las cámaras
+├─ 01_Base_J0\              eslabón 0 (fijo): tablero y patas, lazy susan fija, carro del motor de J1, caja de electrónica, cámaras y su mástil (CB-150C), finales de carrera de J0 y J1, CB-100C
 ├─ 02_Cintura_J1\           eslabón 1: plato 1M1B + torre 2M1D mod + motor del hombro + soporte del imán
-├─ 03_Hombro_E2_J2\         eslabón 2, piezas comunes: tapa-soporte del AS5600 (con el final de carrera de J2), buje D8, placa del NEMA 17 y escuadra del final de J3 de la cremallera (CB-307)
-├─ 04_Prismatico_E3_J3\     eslabón 3 de la cremallera: tubo de 440 mm + brida + tapón
-├─ 05_Comerciales\          motores, imán, rodamientos, polea
-│   ├─ Electronica\         Arduino Mega, RAMPS 1.4, A4988, Sabertooth 2x60, AS5600 (modelos del usuario)
+├─ 03_Hombro_E2_J2\         eslabón 2, lo común: tapa-soporte del AS5600 (con el final de J2), buje del 5840 (CB-311C), placa del NEMA 17, escuadra del final de J3 (CB-307), placas de unión (CB-308C) y piñón (CB-432C)
+│   ├─ Tubo_30x30\          E2 para el tubo de 30 × 30 (CB-301C y sus 3 piezas) y CB-300C
+│   ├─ Tubo_31.75\          E2 para el tubo de 31,75 (CB-301T y sus 3 piezas) y CB-300T
+│   └─ Pruebas\             piezas de prueba: cubo aligerado (CB-301C3P), banco del piñón (CB-309C) y su adaptador (CB-310C)
+├─ 04_Prismatico_E3_J3\     eslabón 3, lo común: cremallera (CB-431C)
+│   ├─ Tubo_30x30\          tubo de 440 mm, brida, tapón, CB-400C, CB-420C y el mecanismo solo (CB-450C)
+│   └─ Tubo_31.75\          tubo de 440 mm, brida, tapón y CB-400T
+├─ 05_Comerciales\          motores, imán, rodamientos, poleas
+│   ├─ Electronica\         Arduino Mega, RAMPS 1.4, A4988, Sabertooth 2x25, PCA9685, UBEC, AS5600, microswitch, C270
 │   └─ Tornilleria\         tornillos, tuercas, arandelas, separadores (prefijo HW_)
 ├─ 06_Imagenes\             capturas de cada ensamblaje
-├─ 07_STEP\                 STEP del conjunto + 2M1D.STEP original del usuario
+├─ 07_STEP\                 2M1D.STEP original del usuario
 ├─ 08_Scripts_API_SolidWorks\  código C# (API SolidWorks) con el que se generó todo
 ├─ 09_Herramienta\          herramienta (CB-600) + STEP original del usuario
-├─ 13_Brazo_Solo\           CB-001: el brazo solo (sin base de madera, electrónica, cámaras ni motores), con copias S de los subconjuntos
-├─ 11_v7B_Prismatico_Telescopico\  **prismático oficial** (variante B, telescópica): E2 (CB-300B), tramo intermedio (CB-410B), tramo interior = E3 con la herramienta (CB-400B) y el mecanismo solo (CB-450B)
-├─ 14_Prismatico_Alternativas\  diseño con cremallera: E2-C, piñón, cremallera, subconjuntos CB-100C/150C/300C/400C, mástil atrás y el mecanismo solo (CB-450C)
+├─ 10_Variante_B_Telescopico\  variante B (telescópica, alternativa): CB-000 y sus piezas por subsistema
+│   ├─ 01_Base_J0\          CB-100 y las cámaras con el pie (CB-150, CB-151)
+│   ├─ 03_Hombro_E2_J2\     E2 telescópico (CB-300B, CB-301B) y buje D8 (CB-305)
+│   ├─ 04_Prismatico_E3_J3\ tramo intermedio (CB-410B), tramo interior = E3 (CB-400B, CB-420B) y el mecanismo solo (CB-450B)
+│   └─ 13_Brazo_Solo\       CB-001: el brazo solo, con copias S de los subconjuntos (§6.16)
 └─ Cambios\                 archivos originales de electrónica que pasó el usuario (no se usan directo)
 ```
+
+En el repo, lo que ya no se usa está en `_basurero\` (en la raíz, fuera de `cad\`), con la misma ruta que tenía: ver §5 y [_basurero/LEEME.md](../../_basurero/LEEME.md).
 
 ### Convención de nombres
 
@@ -107,13 +127,15 @@ CitriBot_Ensamblaje\
 
 ## 3. Árbol del ensamblaje
 
+El árbol de abajo es el de la variante B (`10_Variante_B_Telescopico\CB-000`); lo que cambia en los de la cremallera está debajo.
+
 ```
 CB-000_CitriBot_Ensamblaje_General
 ├─ CB-100_Base_J0                         (FIJO)
 │   ├─ CB-110_Base_Tablero_Patas          tablero 400x300 + 4 patas
 │   ├─ CB-120_LazySusan_Fija_J1           1M2A + 8 rodillos 625ZZ + 2 x 608ZZ
-│   ├─ CB-130_Modulo_Motor_J1             soporte nuevo + motor 37D + polea T5 + 6 x M3x8
-│   ├─ CB-140_Modulo_Electronica          bandeja + Mega + RAMPS + A4988 + Sabertooth + PCA9685 en CB-142 + tornillería
+│   ├─ CB-130_Modulo_Motor_J1             carro CB-132 con tensor (tope CB-133) + motor 37D + polea T5 + 6 x M3x6 + 4 x M5x30 (v7.24)
+│   ├─ CB-140_Modulo_Electronica          caja CB-143 con tapa CB-144: Mega + RAMPS + A4988 + Sabertooth 2x25 + PCA9685 + UBEC + tornillería (v7.24)
 │   ├─ CB-150_Modulo_Camaras              pie + mástil 20x20 + cabezal + adaptador + soporte StereoVision_03 + 2 C270
 │   ├─ CB-160_Finales_Carrera_Base        poste CB-161 + final de carrera de J1; placa CB-162 + final de carrera de J0 (provisorio)
 │   └─ tornillería de base (M4x40, M4x30, M5x30, arandelas, tuercas, tuercas de rodillos)
@@ -138,7 +160,7 @@ CB-000_CitriBot_Ensamblaje_General
         └─ 2 × CB-614 horn D20, 2 × CB-615 + CB-616 rodamientos, CB-618 ventosa JXD Ø40, CB-619 racor 6 mm × G1/4
 ```
 
-El de cremallera (`CB-000C`) tiene CB-100C (base con las cámaras atrás, CB-150C), CB-300C (E2-C con cola de 377 mm, piñón, final de carrera de J3 en la escuadra CB-307) y CB-400C (tubo 30 × 30 × 2 de 440 mm, brida CB-402 y tapón con pinza CB-403).
+El de cremallera (`CB-000C`, en la raíz) tiene CB-100C (base con las cámaras atrás, CB-150C), CB-300C (E2-C con cola de 377 mm, buje CB-311C del 5840, piñón, final de carrera de J3 en la escuadra CB-307) y CB-400C (tubo 30 × 30 × 2 de 440 mm, brida CB-402 y tapón con pinza CB-403). `CB-000T` es igual, con CB-300T y CB-400T (tubo de 31,75 × 31,75 × 1,5, brida CB-402T y tapón CB-403T).
 
 ### Relaciones de posición (articulaciones) en `CB-000`
 
@@ -186,32 +208,43 @@ La esfera de trabajo necesita J2 entre −35° y +10° (sin carro de riel). Con 
 
 ## 5. Lista de archivos
 
+Desde la v7.25 cada pieza está en la carpeta de su subsistema; lo que depende del tubo, en `Tubo_30x30\` o `Tubo_31.75\`. La variante B tiene su propia carpeta (`10_Variante_B_Telescopico`) y lo que ya no se usa está en `_basurero\` (al final de esta sección).
+
+### Raíz (ensamblajes generales)
+
+| Archivo | Tipo | Cant. | Notas |
+|---|---|---|---|
+| CB-000C_CitriBot_v7C_Cremallera.SLDASM | ensamblaje | – | diseño con cremallera, tubo de 30 × 30 × 2: CB-100C + CB-200 + CB-300C + CB-400C (§3) |
+| CB-000T_CitriBot_Cremallera_Tubo31.75.SLDASM | ensamblaje | – | v7.23: copia de CB-000C con CB-300T y CB-400T (las mismas 7 relaciones), tubo de 31,75 × 31,75 × 1,5 (§6.20) |
+
 ### 01_Base_J0 (eslabón fijo)
 
 | Archivo | Origen | Tipo | Cant. | Notas |
 |---|---|---|---|---|
-| CB-100_Base_J0.SLDASM | nuevo | ensamblaje | – | eslabón 0 |
+| CB-100C_Base_J0_Camaras_Atras.SLDASM | **nuevo** (cremallera) | ensamblaje | – | eslabón 0 de la cremallera (CB-000C y CB-000T): CB-110, CB-120, CB-130, CB-140, CB-150C y CB-160. El de la variante B (CB-100, con CB-150) está en `10_Variante_B_Telescopico` |
 | CB-110_Base_Tablero_Patas.SLDASM | nuevo (con piezas BCN3D) | ensamblaje | 1 | tablero + patas en la posición del `Base assembly` del BCN3D |
-| CB-111_Tablero_Madera_400x300x16 | **nuevo** (v7.7; reemplaza al `Base fusta` 550 × 550 del BCN3D) | madera | 1 | origen en el eje J1, x hacia el árbol. Agujeros: eje J1 Ø35, motor 37D Ø42, placa 1M2A 4 × Ø4.5, módulo del motor J1 (4 ranuras), bandeja 4 × Ø4.5, patas 4 × Ø5.5; v7.11: 6 pilotos Ø2.5 para los tirafondos de CB-142, CB-161 (arriba, 14 mm) y CB-162 (abajo, 12 mm) |
+| CB-111_Tablero_Madera_400x300x16 | **nuevo** (v7.7; reemplaza al `Base fusta` 550 × 550 del BCN3D) | madera | 1 | origen en el eje J1, x hacia el árbol. Agujeros (v7.24): eje J1 Ø35, ranura del motor de J1 (40 × 50), 6 × Ø5,5 del carro y del tope del motor de J1, placa 1M2A 4 × Ø4.5, 4 × Ø4,5 y paso de cables (12 × 28) de la caja de electrónica, 2 × Ø5,5 del brazo del mástil (cremallera), patas 4 × Ø5.5; pilotos Ø2.5 para los tirafondos de CB-161 (arriba, 14 mm) y CB-162 (abajo, 12 mm) |
 | CB-112_Pata_Base | BCN3D `Potes base B` | impreso | 4 | |
 | CB-120_LazySusan_Fija_J1.SLDASM | BCN3D `Rotary Plate` | ensamblaje | 1 | |
 | CB-121_Placa_Fija_J1_1M2A | BCN3D `1M2A` | impreso | 1 | |
 | CB-122_Rodillo_LazySusan.SLDASM | BCN3D `Sistema rodaments` | ensamblaje | 8 | 625ZZ + M5x20 + separador M5x10 |
-| CB-130_Modulo_Motor_J1.SLDASM | **nuevo** | ensamblaje | 1 | |
-| CB-131_Soporte_Motor_J1_37D | **nuevo** | impreso PETG | 1 | reemplaza a `1M3A` |
-| CB-140_Modulo_Electronica.SLDASM | **nuevo** | ensamblaje | 1 | |
-| CB-141_Bandeja_Electronica | **nuevo** | impreso PETG | 1 | 210 × 100 mm, reemplaza la caja del BCN3D (ver §6.9) |
-| CB-142_Soporte_PCA9685 | **nuevo** (v7.11) | impreso PETG | 1 | placa 69 × 43 × 3 con 4 postes (pilotos M2.5) y 2 tirafondos al tablero; en CB-140 (ver §6.17) |
+| CB-130_Modulo_Motor_J1.SLDASM | **nuevo** | ensamblaje | 1 | v7.24: carro CB-132 + tope CB-133, motor 37D, polea T5 10T; origen en el eje del motor sobre el tablero, x alejándose de J1 |
+| CB-132_Soporte_Motor_J1_Tensor | **nuevo** (v7.24) | impreso PETG | 1 | carro del motor de J1: caja cerrada de 60 × 64 × 60 con paredes de 5; el 37D entra por abajo (Ø40) y se atornilla con 6 × M3 × 6 desde arriba (cajeados de 2); 4 colisas de 10 mm (−2 … +8 respecto del CAD) para 4 × M5 × 30 al tablero, que se aprietan desde arriba por los accesos de la tapa; asiento de una arandela M5 en la cara de adelante, donde empuja el tensor (§6.1) |
+| CB-133_Tope_Tensor_J1 | **nuevo** (v7.24) | impreso PETG | 1 | tope fijo de 12 × 40 × 30 entre el carro y la lazy susan: tuerca M5 atrapada y tornillo M5 × 30 hexagonal empujador con contratuerca; 2 × M5 × 40 al tablero |
+| CB-140_Modulo_Electronica.SLDASM | **nuevo** | ensamblaje | 1 | v7.24: caja CB-143 con tapa CB-144 y todo lo de adentro |
+| CB-143_Caja_Electronica | **nuevo** (v7.24) | impreso PETG | 1 | caja de 196 × 100 × 65 (interior 190 × 94 × 62, paredes y piso de 3): separadores del Mega (patrón oficial), del Sabertooth 2x25 y del PCA9685, topes y precinto del UBEC, 4 × M4 al tablero desde adentro, aberturas del USB y del jack, del mazo del brazo (70 × 18, con 2 anclajes de precintos) y de 12 V, paso de cables en el piso; 4 columnas para la tapa (§6.9) |
+| CB-144_Tapa_Caja_Electronica | **nuevo** (v7.24) | impreso PETG | 1 | tapa de 3 mm con pestaña de centrado, rejillas sobre el Sabertooth y sobre los drivers y agujeros para un ventilador de 40 mm opcional; 4 × M3 × 10 autorroscantes |
 | CB-160_Finales_Carrera_Base.SLDASM | **nuevo** (v7.11) | ensamblaje | 1 | marco árbol; finales de carrera de J1 y J0 |
 | CB-161_Soporte_Final_Carrera_J1 | **nuevo** (v7.11) | impreso PETG | 1 | poste de 89 mm con nervio; colisas de ±2 mm para la altura del switch (M2x12 + tuerca); 2 tirafondos |
 | CB-162_Soporte_Final_Carrera_J0 | **nuevo** (v7.11) | impreso PETG | 1 | placa 48 × 22 × 4 bajo el tablero, en el borde −y (provisoria); 2 tirafondos |
-| CB-150_Modulo_Camaras.SLDASM | **nuevo** (v7.1) | ensamblaje | 1 | marco: origen en el eje J1 sobre el tablero, x hacia el árbol (ver §6.11) |
-| CB-151_Pie_Mastil_Camaras | **nuevo** | impreso PETG 100 % | 1 | 60 × 60 × 6 + encastre del tubo; 4 tirafondos 4 × 12 al tablero, prisionero M4 |
+| CB-150C_Modulo_Camaras_Atras.SLDASM | **nuevo** (cremallera) | ensamblaje | – | mástil en (−415, 115), sobre el brazo CB-163C y el codo CB-165C (sin el pie CB-151) |
 | CB-152_Mastil_Camaras_20x20x1.5 | **nuevo** | aluminio | 1 | tubo cuadrado 20 × 20 × 1.5, 627 mm |
 | CB-153_Cabezal_Mastil | **nuevo** | impreso PETG 100 % | 1 | encastre del tubo + orejas del pivote de cabeceo (M5 × 30 + tuerca autoblocante) |
 | CB-154_Adaptador_Soporte_Estereo | **nuevo** | impreso PETG 100 % | 1 | placa 121 × 37 × 8 con lengüeta del pivote; la base del soporte va encima con 4 × M3x12 + tuerca (alojamientos hexagonales) |
 | CB-156_Soporte_Estereo_C270_Base | **usuario** (StereoVision_03) | impreso PETG | 1 | remodelada con las cotas del STL (sin los redondeos de 1 mm) + **4 agujeros Ø3.2 para el adaptador**: pared de 5.3 mm para las pinzas de las C270, 71 mm entre centros de tramo. Imprimir `cad/imprimir/01_Base_J0/CB-156_Soporte_Estereo_C270_Base.stl` (exportado de este modelo) |
 | CB-157_Soporte_Estereo_C270_Tapa | **usuario** (StereoVision_03) | impreso PETG | 2 | importada del STL; traba la pinza de cada cámara (2 tornillos autorroscantes Ø3.5 × 10 a los postes) |
+| CB-163C_Brazo_Mastil_20x20x1.5_L367 | **nuevo** (cremallera) | aluminio | 1 | tubo 20 × 20 × 1,5 de 367 mm apoyado en el tablero (y 105 … 125); 2 × M5 pasantes al tablero en x −80 y −140 (agujerear al montar) |
+| CB-165C_Codo_Mastil | **nuevo** (cremallera) | impreso PETG 40 % | 1 | 44 × 44 × 62: encastre del brazo y del mástil (girado −8.18°), 2 × M4 × 50 con tuerca |
 
 ### 02_Cintura_J1 (eslabón 1)
 
@@ -222,60 +255,76 @@ La esfera de trabajo necesita J2 entre −35° y +10° (sin carro de riel). Con 
 | CB-210_Torre_Cintura_2M1D_mod | **usuario** `2M1D.STEP` | impreso PETG | 1 | **modificado** (ver §6.3); v7.11: leva del final de carrera de J1 en la base (§6.17); v7.13: asiento Ø18.3 del buje del 5840 (§6.3) y leva de J1 más corta |
 | CB-232_Soporte_Iman_J2 | **nuevo** | impreso PETG | 1 | sostiene el imán del AS5600 (ver §6.6) |
 
-### 03_Hombro_E2_J2 (eslabón 2: piezas comunes)
+### 03_Hombro_E2_J2 (eslabón 2)
+
+Las piezas de la cremallera están en coordenadas de E2 (eje del prismático = X, J2 en x = −80), con J3 retraído; las de las cámaras (CB-150C, CB-163C, CB-165C), en el marco del árbol (§6.19).
+
+Lo común a los dos tubos:
 
 | Archivo | Origen | Tipo | Cant. | Notas |
 |---|---|---|---|---|
-| CB-303_Tapa_E2_Soporte_AS5600 | **nuevo** | impreso PETG | 1 | reemplaza a `TE2` (ver §6.6). v7.15: oreja con el final de carrera de J2 (§6.17). Los dos diseños |
-| CB-305_Buje_D8_Hombro | **nuevo** | impreso o aluminio | 1 | acople eje D8 ↔ cubo de E2 |
-| CB-306_Placa_Soporte_NEMA17_Prismatico | **nuevo** (v7) | impreso PETG 100 % | 1 | placa 62 × 62 × 5: el NEMA 17 se atornilla en la mesa (4 × M3x6) y la placa va a E2 con 4 × M3x10 en insertos |
-| CB-307_Soporte_Final_Carrera_J3 | **nuevo** (v7.11) | impreso PETG | 1 | **solo cremallera**: escuadra en el fondo del canal de E2 (x −452 … −434.5): base en el piso atravesada por el M5 del agujero de la polea loca (en la cremallera sin polea) y brazo lateral para el switch; imprimir apoyada sobre la cara exterior del brazo |
+| CB-303_Tapa_E2_Soporte_AS5600 | **nuevo** | impreso PETG | 1 | reemplaza a `TE2` (ver §6.6). v7.15: oreja con el final de carrera de J2 (§6.17). Los dos tubos y la variante B |
+| CB-306_Placa_Soporte_NEMA17_Prismatico | **nuevo** (v7) | impreso PETG 100 % | 1 | placa 62 × 62 × 5: el NEMA 17 se atornilla en la mesa (4 × M3x6) y la placa va a E2 con 4 × M3x10 en insertos. Los dos tubos y la variante B |
+| CB-307_Soporte_Final_Carrera_J3 | **nuevo** (v7.11) | impreso PETG | 1 | **solo cremallera** (los dos tubos; con el de 31,75 va 1,75 mm más abajo): escuadra en el fondo del canal de E2 (x −452 … −434.5): base en el piso atravesada por el M5 del agujero de la polea loca (en la cremallera sin polea) y brazo lateral para el switch; imprimir apoyada sobre la cara exterior del brazo |
+| CB-308C_Placa_Union_E2 | **nuevo** | impreso PETG 100 % | 4 | v7.19: placa de 44 × 63.5 × 4 con 4 agujeros avellanados para M3 × 12; va en las caras laterales de E2 (z ±27.5 … ±31.5), centrada en cada corte; la del lado −z es la misma pieza girada 180° |
+| CB-311C_Buje_Eje_5840_E2 | **nuevo** | impreso PETG 100 % | 1 | v7.23: buje del eje del 5840 para E2 del diseño con cremallera (§6.20): doble D de Ø17,6 × 20,8 (planos a 13,6), agujero en D a presión (Ø8,05, plano a 3,0) hasta la punta del eje, tuerca M4 arriba de la punta (ranura lateral), tapa con paso Ø4,5 y piloto Ø2,5 de un prisionero M3 opcional. En CB-300C y CB-300T reemplaza a CB-305 |
+| CB-432C_Pinon_m1_18d | **nuevo** | impreso o comprado | 1 | 18 dientes, Ø5, cubo Ø12 × 8 con prisionero M3 |
+
+#### 03_Hombro_E2_J2\Tubo_30x30 (E2 para el tubo de 30 × 30 × 2)
+
+| Archivo | Tipo | Cant. | Notas |
+|---|---|---|---|
+| CB-300C_Hombro_E2_Cremallera.SLDASM | ensamblaje | – | E2-C + NEMA 17 + piñón + AS5600 + finales de carrera de J2 y J3 |
+| CB-301C_Eslabon_E2_Cremallera | impreso PETG | 1 (en 3 piezas) | E2 de la variante A (470 mm, cola de 377 mm detrás de J2) con la ranura de la cremallera (z −14.5…−7.5, y 14.8…28.5, de x −415 al frente) y la del pie (z −14.5…6.5, y 14.8…18, desde x −62). v7.18–v7.19: rebaje del canal en las 2 uniones (x −303 y −150) y, en las paredes laterales, los agujeros y las ranuras de las tuercas de las placas de unión (`CB_v719_*`). Es la pieza que usan los ensamblajes. v7.23: unión nueva del 5840 (`CB_v723_*`: cuello relleno a Ø29, asiento doble D de Ø17,8 para el buje CB-311C, paso Ø4,5 y cajeado Ø8 del M4 × 14 desde el canal; §6.20) |
+| CB-301C1 / CB-301C2 / CB-301C3 (`_E2_Cremallera_Pieza_Trasera / _Media / _Cubo`) | impreso PETG | 1 + 1 + 1 | v7.18: las 3 piezas para imprimir, copias de CB-301C recortadas en x −303 y −150 (154, 153 y 163 mm; entran en la Ender 3 V2). v7.19: se unen con placas laterales CB-308C; en cada corte, agujeros Ø3.4 en (c ± 15, y −18 y 27) en las dos paredes (z ±17 … ±28) y ranuras de 5.9 × 2.8 para la tuerca (z ±19.8 … ±22.6) abiertas abajo (y −27.5) y arriba (y 36); rebaje de 1 mm del canal en la unión. v7.23: CB-301C3 tiene la unión nueva del 5840 (las mismas operaciones que CB-301C) |
+
+#### 03_Hombro_E2_J2\Tubo_31.75 (E2 para el tubo de 31,75 × 31,75 × 1,5, v7.23)
+
+Ver §6.20. Usa además todo lo de la cremallera que no depende del tubo (lo común de arriba, CB-431C, CB-505, CB-100C, CB-150C y la herramienta).
+
+| Archivo | Tipo | Cant. | Notas |
+|---|---|---|---|
+| CB-300T_Hombro_E2_Tubo31.75.SLDASM | ensamblaje | – | copia de CB-300C con CB-301T; la escuadra CB-307, el switch de J3 y sus 2 M2 van 1,75 mm más abajo, con el piso del canal |
+| CB-301T_Eslabon_E2_Tubo31.75 | impreso PETG | 1 (en 3 piezas) | copia de CB-301C (ya con la unión nueva del 5840) + canal de 32,75 × 32,75 (`CB_T_Canal_31.75`: z ±16,375, y −17,25 … 15,5) y rebajes de 0,7 en las uniones (x −303 y −150). La cara de arriba del tubo queda en y 15, como con el de 30. Queda a 2,1 mm del túnel de cables del AS5600 (antes 3) y a 3,4 mm de las ranuras de las tuercas de las placas |
+| CB-301T1 / CB-301T2 / CB-301T3 (`_E2_Tubo31.75_Pieza_Trasera / _Media / _Cubo`) | impreso PETG | 1 + 1 + 1 | las 3 piezas para imprimir (154, 153 y 163 mm), cortadas como CB-301C1/C2/C3; se unen con las mismas placas CB-308C |
+
+#### 03_Hombro_E2_J2\Pruebas (piezas de prueba, no van en el robot)
+
+Siguen con el cuello en D viejo y el buje CB-305 (que está en `10_Variante_B_Telescopico\03_Hombro_E2_J2`).
+
+| Archivo | Tipo | Cant. | Notas |
+|---|---|---|---|
+| CB-301C3P_Prueba_Mecanismo_Cremallera | impreso PETG (prueba) | 1 | v7.20: copia de CB-301C3 recortada a la unión del canal con sus paredes (x −150 … 13, y −22 … 36, z ±24), el asiento del NEMA (x −95 … −21, y 30 … 50, z ±33) y el cubo de J2 (disco r 29 alrededor de (−80, 0) en todo el espesor), con 3 ventanas hexagonales en las paredes laterales (y ±12) y una de inspección del piñón del lado −z (x −76 … −40, y 17 … 29, z −24 … −14). 299 cm³ (el cubo, 631). Como es un recorte de E2-C, se monta en el 5840 igual que el cubo y no puede chocar donde E2-C no choca. Verificada en un ensamblaje temporal con placa, NEMA, piñón, tubo impreso, cremalleras, brida y tapón: sin choques en q3 = 0, 170 y 340. Imagen `06_Imagenes/CB-301C3P_Prueba_Mecanismo_trimetric.png` |
+| CB-309C_Banco_Prueba_Pinon_Cremallera | impreso PETG (prueba) | 1 | v7.21: copia de CB-301C3 recortada a x −95 … −21 (el largo del asiento del NEMA, así el perfil solo se achica hacia adelante y se imprime parada sin soportes), y ≥ 5, z ±24 abajo de y 30 y ±33 arriba. Se agregan el piso del canal (z ±16, y 5 … 15: la cremallera CB-431C apoya el pie en y 15, como sobre el tubo) y las paredes enteras (z ±15.5 … ±24, y 5 … 30: tapan el hueco r 20 alrededor del eje J2). Mismo asiento de la placa CB-306 (insertos en x −83/−33, z ±25), hueco del piñón, ranura de la cremallera (z −14.5 … −7.5, techo en y 28.5) y ranura del pie (desde x −62). 74 × 44 × 70 mm, 110 cm³ (v7.22). Verificado en un ensamblaje temporal con placa, NEMA, piñón y una cremallera corrida 59, 83 y 107 pasos (piñón cerca de un extremo, en el medio y cerca del otro): solo el contacto de los dientes (0,01 mm³). Imagen `06_Imagenes/CB-309C_Banco_Prueba_Pinon_Cremallera_trimetric.png` |
+| CB-310C_Adaptador_Hombro_Banco_Prueba | impreso PETG (prueba) | 1 | v7.22: copia de CB-301C3 recortada al disco r 29 alrededor de J2 (−80, 0), con el canal del tubo lleno (z ±16, y −16 … 5) y la ventana del AS5600 llena debajo de la espiga (z 15 … 21) y vaciada con un cono de 45° desde z 21 (Ø40.6). Se quita todo lo de arriba de y 5 entre z ±24.2 (lugar del banco) y, del lado de la torre, lo de arriba de y 10.5 (queda el buje del 5840, con chaflán de 45° desde z −24.2). 4 × M3 × 20 desde abajo en (x, z) = (−91, ±6) y (−62, ±6): paso Ø3.4 de y −10 a 5 y cabeza en Ø6.5 abierto abajo; insertos M3 en el piso del banco (Ø4.2, y 5 … 12). El banco suma el rebaje r 20.3 en z 21 … 24.1 para la espiga de CB-303 (llega a z 22). 58 × 58 × 85.5 mm, 104 cm³; se imprime con la cara z 35 en la cama. Verificado en un ensamblaje temporal con el banco, CB-305, CB-506, CB-303, el AS5600, el switch de J2, la placa, el NEMA, el piñón y una cremallera: solo los contactos que ya tiene CB-300C (buje en D, 0.3 mm³) y el de los dientes. Como banco + adaptador están dentro del volumen de E2-C, J2 gira con el mismo espacio que E2. Imágenes `06_Imagenes/CB-310C_Adaptador_Hombro_Banco_Prueba_{trimetric,dimetric}.png` |
 
 ### 04_Prismatico_E3_J3 (eslabón 3 de la cremallera)
 
+Lo común a los dos tubos:
+
 | Archivo | Origen | Tipo | Cant. | Notas |
 |---|---|---|---|---|
-| CB-401_Tubo_E3_Aluminio_30x30x2 | **nuevo** (v7) | aluminio | 1 | tubo cuadrado 30 × 30 × 2, largo 440 mm, 2 agujeros Ø3.2 para los pasadores (ver §6.5) |
-| CB-402_Brida_E3_Herramienta | **nuevo** (v6) | impreso PETG | 1 | placa 80 × 80 × 10 con 4 × Ø5.4 en rombo r = 28.5 + tapón 25.8 × 20 dentro del tubo |
-| CB-403_Tapon_Trasero_Pinza_Correa | **nuevo** (v7) | impreso PETG 100 % | 1 | tapón trasero del tubo; aprieta el final de carrera de J3 (la pinza de correa quedó de la variante A y no se usa) |
+| CB-431C_Cremallera_m1_58d | **nuevo** | impreso PETG 100 % | 2 | módulo 1, 20°, 58 dientes = 182.2 mm (número entero de pasos: los dos tramos siguen sin salto); pie de 20 × 2.5 sobre el tubo con 3 agujeros M3 avellanados (remaches o tornillos) |
 
-### 11_v7B_Prismatico_Telescopico (prismático oficial desde la v7.12)
+#### 04_Prismatico_E3_J3\Tubo_30x30
 
 | Archivo | Tipo | Cant. | Notas |
 |---|---|---|---|
-| CB-300B_Hombro_E2_v7B.SLDASM | ensamblaje | – | E2 + NEMA 17 + poleas 20T + correa de la etapa 1 + AS5600 + final de carrera de J3 |
-| CB-301B_Eslabon_E2_v7B_Telescopico | impreso PETG | 1 | cubo del Rx + manga de 297 mm (canal 31 × 31 y ranura de la correa), pasador Ø5 de la polea loca en el techo, anclaje de la correa 2:1 a 72 mm delante de J2, SR2 y alojamiento del final de carrera de J3 en la pared trasera (v7.12) |
-| CB-410B_Tramo_Intermedio_v7B.SLDASM | ensamblaje | – | se mueve q3/2 |
-| CB-411B_Tubo_Intermedio_30x30x2_L275 | aluminio | 1 | ventana 14.5 × 9.4 adelante y muesca 3 × 9.4 atrás para las poleas 16T, 4 agujeros roscados M3 arriba |
-| CB-412B_Tapon_Trasero_Intermedio_Polea | impreso PETG 100 % | 1 | tapón trasero con la polea 16T trasera (M3x25); aprieta el final de carrera de J3 en home |
-| CB-413B_Soporte_Polea_Delantera | impreso PETG 100 % | 1 | polea 16T delantera (M3x20), 2 × M3x4 al tubo |
-| CB-414B_Buje_Delantero_Intermedio | impreso PETG 100 % | 1 | guía del interior (20.4 mm), en U abierta arriba para la correa |
-| CB-415B_Pinza_Correa_Etapa1 | impreso PETG 100 % | 1 | une el intermedio con la correa del motor, 2 × M3x5 |
-| CB-441B_Correa_GT2_6mm_Etapa1 / CB-442B_Correa_GT2_6mm_Multiplicador | correa | 1 + 1 | dibujadas sin dientes; la 2:1 va dentro de CB-410B |
-| CB-400B_Prismatico_E3_v7B.SLDASM | ensamblaje | – | tramo interior (E3) + herramienta; se mueve q3 |
-| CB-421B_Tubo_Interior_20x20x1.5_L263 | aluminio | 1 | E3; SR3 (v7.12) |
-| CB-422B_Buje_Trasero_Interior_Pinza_2a1 | impreso PETG 100 % | 1 | patines de 25.6 mm y pinza de la correa 2:1 |
-| CB-432B_Brida_E3_Herramienta_20x20 | impreso PETG 100 % en el tapón | 1 | misma placa que CB-402, tapón para el tubo de 20 × 20 |
-| CB-420B_Tramo_Interior_v7B.SLDASM | ensamblaje | – | interior sin la herramienta (lo usa CB-450B) |
-| CB-450B_Prismatico_Telescopico_Solo.SLDASM | ensamblaje | – | el mecanismo solo, con el estudio de movimiento `Movimiento_telescopico` |
-
-### 14_Prismatico_Alternativas (diseño con cremallera, CB-000C)
-
-Coordenadas de E2 (eje del prismático = X, J2 en x = −80), J3 retraído, salvo las piezas de las cámaras (marco del árbol, §6.19). Usa además CB-303, CB-305, CB-306, CB-307, CB-505, CB-401, CB-402 y CB-403.
-
-| Archivo | Tipo | Cant. | Notas |
-|---|---|---|---|
-| CB-100C_Base_J0_Camaras_Atras.SLDASM | ensamblaje | – | CB-100 con CB-150C en lugar de CB-150 |
-| CB-150C_Modulo_Camaras_Atras.SLDASM | ensamblaje | – | mástil en (−415, 115), sobre el brazo CB-163C y el codo CB-165C (sin el pie CB-151) |
-| CB-163C_Brazo_Mastil_20x20x1.5_L367 | aluminio | 1 | tubo 20 × 20 × 1,5 de 367 mm apoyado en el tablero (y 105 … 125); 2 × M5 pasantes al tablero en x −80 y −140 (agujerear al montar) |
-| CB-165C_Codo_Mastil | impreso PETG 40 % | 1 | 44 × 44 × 62: encastre del brazo y del mástil (girado −8.18°), 2 × M4 × 50 con tuerca |
-| CB-300C_Hombro_E2_Cremallera.SLDASM | ensamblaje | – | E2-C + NEMA 17 + piñón + AS5600 + finales de carrera de J2 y J3 |
-| CB-301C_Eslabon_E2_Cremallera | impreso PETG | 1 | E2 de la variante A (470 mm, cola de 377 mm detrás de J2) con la ranura de la cremallera (z −14.5…−7.5, y 14.8…28.5, de x −415 al frente) y la del pie (z −14.5…6.5, y 14.8…18, desde x −62). No entra en la Ender 3 V2: partir en 2 tramos |
 | CB-400C_Prismatico_E3_Cremallera.SLDASM | ensamblaje | – | tubo + brida + tapón + 2 tramos de cremallera + herramienta; se mueve q3 |
-| CB-431C_Cremallera_m1_58d | impreso PETG 100 % | 2 | módulo 1, 20°, 58 dientes = 182.2 mm (número entero de pasos: los dos tramos siguen sin salto); pie de 20 × 2.5 sobre el tubo con 3 agujeros M3 avellanados (remaches o tornillos) |
-| CB-432C_Pinon_m1_18d | impreso o comprado | 1 | 18 dientes, Ø5, cubo Ø12 × 8 con prisionero M3 |
+| CB-401_Tubo_E3_Aluminio_30x30x2 | aluminio | 1 | v7: tubo cuadrado 30 × 30 × 2, largo 440 mm, 2 agujeros Ø3.2 para los pasadores (ver §6.5) |
+| CB-402_Brida_E3_Herramienta | impreso PETG | 1 | v6: placa 80 × 80 × 10 con 4 × Ø5.4 en rombo r = 28.5 + tapón 25.8 × 20 dentro del tubo |
+| CB-403_Tapon_Trasero_Pinza_Correa | impreso PETG 100 % | 1 | v7: tapón trasero del tubo; aprieta el final de carrera de J3 (la pinza de correa quedó de la variante A y no se usa) |
 | CB-420C_Tramo_E3_Cremallera.SLDASM | ensamblaje | – | tubo + brida + tapón + 2 tramos de cremallera (sin herramienta; lo usa CB-450C) |
 | CB-450C_Prismatico_Cremallera_Solo.SLDASM | ensamblaje | – | el mecanismo solo: relación `Pinon_cremallera_D18` y estudio `Movimiento_cremallera` |
+
+#### 04_Prismatico_E3_J3\Tubo_31.75
+
+| Archivo | Tipo | Cant. | Notas |
+|---|---|---|---|
+| CB-400T_Prismatico_E3_Tubo31.75.SLDASM | ensamblaje | – | copia de CB-400C con el tubo, la brida y el tapón nuevos |
+| CB-401T_Tubo_E3_Aluminio_31.75x1.5 | aluminio | 1 | 31,75 × 31,75 × 1,5, 440 mm (x −425 … 15), centrado en y −0,875; 2 agujeros Ø3,2 de arriba abajo a 10 mm de cada punta; SR3 igual que en CB-401 (copia). 216 g y 94 % de la rigidez del de 30 × 30 × 2 |
+| CB-402T_Brida_E3_Tubo31.75 | impreso PETG | 1 | copia de CB-402: la misma placa de 80 × 80 × 10 en el mismo lugar (la herramienta no se mueve); tapón de 28,5 × 20 con chaflanes de 1 (radio de adentro del tubo), centrado en el tubo (0,875 más abajo) |
+| CB-403T_Tapon_Trasero_Tubo31.75 | impreso PETG 100 % | 1 | copia de CB-403 sin la pinza de la correa (venía de la variante A): tapón de 28,5 × 20 y tapa de 31,55 × 5 centrados en el tubo; aprieta el final de carrera de J3 |
 
 ### 09_Herramienta
 
@@ -290,7 +339,6 @@ Coordenadas de E2 (eje del prismático = X, J2 en x = −80), J3 retraído, salv
 | CB-610_Servo_MG996R_Muneca / CB-611_Servo_MG996R_Torsion | MG996R_1-0 / MG996R | subensamblajes; comparten CB-612_MG996R_Cuerpo y CB-613_MG996R_Componente1 |
 | CB-614_Horn_Servo_D20 | servo_Horn_round_20mm | 2 |
 | CB-615_Rodamiento_5972K217 / CB-616_Rodamiento_5972K91 | rodamientos McMaster | 2 + 1 |
-| CB-617_Ventosa_5427A638 | 5427A638_Vacuum Cup | ya no está en CB-600 (v7.2): reemplazada por CB-618 |
 | CB-618_Ventosa_JXD_40 | (nuevo, v7.2) | ventosa medida por el usuario: goma con labio Ø40 y cuello Ø25 (15) + inserto de 7, Ø19 con planos a 17 y rosca hembra G1/4 |
 | CB-619_Racor_6mm_G1-4 | (nuevo, v7.2) | racor recto push-in 6 mm × 1/4" BSP con junta, alto 22.9; hexágono 12 (medido), anillo Ø14 estimado |
 | CB-620_Llave_Montaje_Racor | (nuevo, v7.2) | herramienta impresa, no va en el robot: tubo Ø19.8 × 77 con hexágono de 12.4 en la punta para apretar el racor desde el lado de la polea |
@@ -324,11 +372,14 @@ Coordenadas de E2 (eje del prismático = X, J2 en x = −80), J3 retraído, salv
 | CB-508_RAMPS_1.4 | `shield-ramps-1-4-1\Shield Ramps 1.4.stp` | trae solo la RAMPS (sin Mega); cuerpo principal como superficie (ver §1). Encastrada sobre los conectores del Mega |
 | CB-509_Driver_A4988 | `a4988-8\A4988.stp` | convertido a pieza multicuerpo; ubicado en un zócalo de la RAMPS (el del prismático) |
 | CB-515_Camara_Logitech_C270 | **nuevo** (modelo simplificado) | cuerpo 73 × 32 × 22, lente Ø14 centrada (en la real está algo corrida); la pinza de monitor no está modelada y la altura de la cámara sobre el soporte es aproximada |
-| CB-510_Sabertooth_2x60 | `sabertooth-dual-60a…\sabertooth.STEP` | importado del STEP: el SLDPRT original tenía un chaflán fallido (`Chamfer4`) y una referencia externa rota (`Sketch49`) |
+| CB-518_Sabertooth_2x25 | **nuevo** (v7.24) | modelo simple del Sabertooth dual 25A: PCB 65 × 80, disipador y borneras (21 de alto), 4 agujeros Ø3,2 en 44,45 × 57,15 (1,75 × 2,25 pulgadas, manual del fabricante; se supone centrado en el PCB) |
+| CB-519_UBEC_6V | **nuevo** (v7.24) | modelo simple del UBEC 6 V 5 A: 45 × 25 × 12, sin cables |
 | CB-516_Microswitch_Palanca_19.8x6.4 | **nuevo** (v7.11, medidas del usuario) | cuerpo 19.8 × 6.4 × 9.5, agujeros Ø2.35 a 9.5 y a 2.9 de la base, palanca metálica plana sin rueda (confirmado) que opera a 10.2 sobre los agujeros (13.1 sobre la base); terminales 1-3-2 abajo. Se usa 3 veces |
 | CB-517_Modulo_PCA9685 | **nuevo** (v7.11, medidas del usuario) | 62.7 × 25.3, agujeros para M2.5 a 3 mm de los bordes (56.7 × 19.3; Ø2.7 en el modelo); tira de 16 salidas en un borde largo, bornera V+ en el otro, headers de control en las puntas |
 
 ### Tornillería (05_Comerciales\Tornilleria)
+
+> Esta tabla no se actualizó en la v7.24: las filas que nombran CB-131, la bandeja (CB-141) o CB-142 cuentan la tornillería vieja de la base. La de la v7.24 (carro CB-132 con el tope CB-133, caja CB-143 con la tapa CB-144) está en la [BOM](../../bom/BOM.md) (H01–H44).
 
 | Pieza | Cant. | Uso |
 |---|---|---|
@@ -352,11 +403,55 @@ Coordenadas de E2 (eje del prismático = X, J2 en x = −80), J3 retraído, salv
 | HW_Tuerca_M5_Autoblocante | 12 | 8 rodillos, 4 patas |
 | HW_Arandela_M4 / HW_Arandela_M5 | 12 / 4 | bajo el tablero |
 
+### 10_Variante_B_Telescopico (variante B, telescópica: alternativa)
+
+Fue el prismático oficial de la v7.12 a la v7.24; desde la v7.25 queda como alternativa, con sus piezas ordenadas por subsistema. Usa además lo común de `01_Base_J0`, `02_Cintura_J1`, `03_Hombro_E2_J2` (CB-303 y CB-306), `05_Comerciales` y `09_Herramienta`.
+
+| Carpeta | Archivo | Tipo | Cant. | Notas |
+|---|---|---|---|---|
+| `10_Variante_B_Telescopico\` | CB-000_CitriBot_Ensamblaje_General.SLDASM | ensamblaje | – | el robot con el telescópico: CB-100 + CB-200 + CB-300B + CB-410B + CB-400B (§3) |
+| `10_Variante_B_Telescopico\01_Base_J0` | CB-100_Base_J0.SLDASM | ensamblaje | – | eslabón 0 de la variante B: como CB-100C, con CB-150 en lugar de CB-150C |
+| `10_Variante_B_Telescopico\01_Base_J0` | CB-150_Modulo_Camaras.SLDASM | ensamblaje | 1 | marco: origen en el eje J1 sobre el tablero, x hacia el árbol (ver §6.11) |
+| `10_Variante_B_Telescopico\01_Base_J0` | CB-151_Pie_Mastil_Camaras | impreso PETG 100 % | 1 | 60 × 60 × 6 + encastre del tubo; 4 tirafondos 4 × 12 al tablero, prisionero M4 |
+| `10_Variante_B_Telescopico\03_Hombro_E2_J2` | CB-300B_Hombro_E2_v7B.SLDASM | ensamblaje | – | E2 + NEMA 17 + poleas 20T + correa de la etapa 1 + AS5600 + final de carrera de J3 |
+| `10_Variante_B_Telescopico\03_Hombro_E2_J2` | CB-301B_Eslabon_E2_v7B_Telescopico | impreso PETG | 1 | cubo del Rx + manga de 297 mm (canal 31 × 31 y ranura de la correa), pasador Ø5 de la polea loca en el techo, anclaje de la correa 2:1 a 72 mm delante de J2, SR2 y alojamiento del final de carrera de J3 en la pared trasera (v7.12) |
+| `10_Variante_B_Telescopico\03_Hombro_E2_J2` | CB-305_Buje_D8_Hombro | impreso o aluminio | 1 | acople eje D8 ↔ cubo de E2. En la cremallera lo reemplaza el buje CB-311C (v7.23); lo usan todavía las piezas de `03_Hombro_E2_J2\Pruebas` |
+| `10_Variante_B_Telescopico\04_Prismatico_E3_J3` | CB-410B_Tramo_Intermedio_v7B.SLDASM | ensamblaje | – | se mueve q3/2 |
+| `10_Variante_B_Telescopico\04_Prismatico_E3_J3` | CB-411B_Tubo_Intermedio_30x30x2_L275 | aluminio | 1 | ventana 14.5 × 9.4 adelante y muesca 3 × 9.4 atrás para las poleas 16T, 4 agujeros roscados M3 arriba |
+| `10_Variante_B_Telescopico\04_Prismatico_E3_J3` | CB-412B_Tapon_Trasero_Intermedio_Polea | impreso PETG 100 % | 1 | tapón trasero con la polea 16T trasera (M3x25); aprieta el final de carrera de J3 en home |
+| `10_Variante_B_Telescopico\04_Prismatico_E3_J3` | CB-413B_Soporte_Polea_Delantera | impreso PETG 100 % | 1 | polea 16T delantera (M3x20), 2 × M3x4 al tubo |
+| `10_Variante_B_Telescopico\04_Prismatico_E3_J3` | CB-414B_Buje_Delantero_Intermedio | impreso PETG 100 % | 1 | guía del interior (20.4 mm), en U abierta arriba para la correa |
+| `10_Variante_B_Telescopico\04_Prismatico_E3_J3` | CB-415B_Pinza_Correa_Etapa1 | impreso PETG 100 % | 1 | une el intermedio con la correa del motor, 2 × M3x5 |
+| `10_Variante_B_Telescopico\04_Prismatico_E3_J3` | CB-441B_Correa_GT2_6mm_Etapa1 / CB-442B_Correa_GT2_6mm_Multiplicador | correa | 1 + 1 | dibujadas sin dientes; la 2:1 va dentro de CB-410B |
+| `10_Variante_B_Telescopico\04_Prismatico_E3_J3` | CB-400B_Prismatico_E3_v7B.SLDASM | ensamblaje | – | tramo interior (E3) + herramienta; se mueve q3 |
+| `10_Variante_B_Telescopico\04_Prismatico_E3_J3` | CB-421B_Tubo_Interior_20x20x1.5_L263 | aluminio | 1 | E3; SR3 (v7.12) |
+| `10_Variante_B_Telescopico\04_Prismatico_E3_J3` | CB-422B_Buje_Trasero_Interior_Pinza_2a1 | impreso PETG 100 % | 1 | patines de 25.6 mm y pinza de la correa 2:1 |
+| `10_Variante_B_Telescopico\04_Prismatico_E3_J3` | CB-432B_Brida_E3_Herramienta_20x20 | impreso PETG 100 % en el tapón | 1 | misma placa que CB-402, tapón para el tubo de 20 × 20 |
+| `10_Variante_B_Telescopico\04_Prismatico_E3_J3` | CB-420B_Tramo_Interior_v7B.SLDASM | ensamblaje | – | interior sin la herramienta (lo usa CB-450B) |
+| `10_Variante_B_Telescopico\04_Prismatico_E3_J3` | CB-450B_Prismatico_Telescopico_Solo.SLDASM | ensamblaje | – | el mecanismo solo, con el estudio de movimiento `Movimiento_telescopico` |
+| `10_Variante_B_Telescopico\13_Brazo_Solo` | CB-001_Brazo_Solo.SLDASM + CB-100S, CB-200S, CB-300BS, CB-400BS y CB-600S | ensamblajes | – | el brazo solo (sin base de madera, electrónica, cámaras ni motores), con copias S de los subconjuntos (§6.16) |
+
+### `_basurero` (ya no se usa, v7.25)
+
+En la raíz del repo, con la misma ruta que tenían (`_basurero\cad\solidworks\…`). Ningún ensamblaje los usa. Detalle y STL: [_basurero/LEEME.md](../../_basurero/LEEME.md).
+
+| Archivo | Estaba en | Por qué |
+|---|---|---|
+| CB-131_Soporte_Motor_J1_37D | `01_Base_J0` | v7.24: lo reemplazan el carro CB-132 y el tope CB-133 |
+| CB-141_Bandeja_Electronica | `01_Base_J0` | v7.24: la reemplaza la caja CB-143 (sus separadores del Mega seguían al modelo agrandado CB-507) |
+| CB-142_Soporte_PCA9685 | `01_Base_J0` | v7.24: el PCA9685 va dentro de la caja CB-143 |
+| CB-510_Sabertooth_2x60 | `05_Comerciales\Electronica` | v7.24: el del laboratorio es el 2x25 (CB-518) |
+| CB-617_Ventosa_5427A638 | `09_Herramienta` | v7.2: la reemplazó la ventosa JXD (CB-618) |
+| CB-401P1_Tubo_E3_Impreso_Trasero / CB-401P2_Tubo_E3_Impreso_Delantero | `14_Prismatico_Alternativas` | v7.17: tubo de E3 impreso, opcional en lugar del de aluminio; ningún ensamblaje lo usaba y se va a usar el de aluminio |
+| CB-000_CitriBot_Ensamblaje_General.step, CB-000C_CitriBot_v7C_Cremallera.step, CB-450C_Prismatico_Cremallera_Solo.step | `07_STEP` | v7.16: quedaron viejos (el de CB-000 tiene la variante A; los de la cremallera no tienen los cambios de la v7.17 a la v7.24). Hay que volver a exportarlos (§1) |
+
 ---
 
 ## 6. Qué se cambió y por qué
 
 ### 6.1 Motor de la cintura: 37D en lugar del NEMA 17 (CB-130 / CB-131 / tablero)
+
+> **v7.24: carro con tensor (CB-132 + CB-133).** El soporte CB-131 sostenía la tensión de la correa solo con el roce de 4 × M4 en colisas, y el pico de la correa (hasta ≈ 600 N si J1 se traba: 4,9 N·m del 37D sobre la polea de Ø15,9) lo podía correr. Ahora el motor va en un carro cerrado que corre en 4 colisas de 10 mm (4 × M5 × 30, apretados desde arriba con una llave Allen de 4 larga por los accesos de la tapa) y un **tope fijo** entre el carro y la lazy susan, con una tuerca M5 atrapada y un **tornillo M5 × 30 hexagonal que empuja el carro** (asiento de una arandela M5 en su cara) **con contratuerca**: la correa tira del carro hacia J1 y el tornillo lo frena a compresión. Para tensar: aflojar los 4 M5 del carro, girar el tornillo con una llave de 8 (de costado), apretar la contratuerca y los 4 M5. Rango: distancia entre ejes de 138,4 a 148,4 mm, para correas T5 cerradas de 590 a 605 mm (600 mm: 144,3). En el CAD el carro está en 140,41, como antes.
 
 - El 37D tiene la caja Ø36.8 con el **eje descentrado 7 mm**. Con el eje en la misma posición que el NEMA (para no tocar la correa ni el plato 1M1B), la caja no entra en la cavidad de 44.3 mm del `1M3A`. Se diseñó **CB-131**: mismo patrón de 4 × M4 (64.8 × 64.8 mm, mismos agujeros del tablero), placa superior con 6 × M3 en círculo Ø31 (patrón Pololu) y paso Ø13 para el buje del motor.
 - La polea tiene que quedar a la altura de los dientes del 1M1B, y el motor mide 70.1 mm + 6 mm de buje. Por eso el motor **sobresale 15.1 mm por debajo de la cara del tablero**: se agregó un **agujero pasante Ø42** en `CB-111`.
@@ -409,6 +504,8 @@ Tu 2M1D trae la base Ø160 con los 6 × M4 en Ø136 que coinciden con el plato 1
   - agujero vertical Ø5.3 del eje de la polea loca, 362 mm detrás de J2;
   - salida del túnel de cables del AS5600 movida al nuevo extremo trasero.
 
+- **v7.23 (solo el diseño con cremallera)**: el cuello en D con CB-305 se reemplazó por el buje CB-311C a presión en el eje y un M4 desde el canal (§6.20). El telescópico (CB-301B) sigue con CB-305.
+
 ### 6.5 E3 de un tubo (v7, hoy el de la cremallera): tubo de aluminio de 440 mm
 
 - **CB-401**: tubo cuadrado de aluminio 30 × 30 × 2, largo **440 mm**. Desliza en el canal 31 × 31 de E2 (0.5 mm de juego por lado; cinta de PTFE o patines si baila). Con J3 retraído va de x = −425 a 15. El tubo pasa por debajo de la ventana del AS5600, y la espiga de la tapa CB-303 queda 7 mm por encima.
@@ -454,6 +551,8 @@ Si el sensor va en la tapa (que gira con E2), el imán tiene que quedar quieto r
 - **Antes**: v2–v5, NEMA 14 del BCN3D dentro de E2 con el tornillo impreso TSF-E3 (53.5 mm de carrera); v6, NEMA 17 en la punta de la cola con husillo T8 de 400 mm, acople 5 × 8 y portatuerca. Esas piezas están en el historial de git.
 
 ### 6.9 Electrónica: bandeja abierta (CB-140 / CB-141)
+
+> **v7.24: caja cerrada con tapa (CB-143 + CB-144)**, a pedido del usuario: Mega + RAMPS (A4988), Sabertooth 2x25 (el del laboratorio), PCA9685 y UBEC 6 V; la fuente de 12 V queda afuera. Interior de 190 × 94 × 62; en el tablero ocupa x −103 … 109, y −196 … −96 del marco del árbol (la cara de +y queda a 96 mm de J1, afuera de la lazy susan). Separadores para M3 autorroscante (Mega con el patrón oficial de agujeros: el modelo CB-507 está agrandado ≈ 4 %) y M2,5 (PCA9685); el UBEC va entre 2 topes con un precinto que pasa por el piso. 4 × M4 × 30 al tablero desde adentro (se ponen antes de las placas). Aberturas: USB y jack del Mega por −x, mazo del brazo por +y (70 × 18, con 2 anclajes de precintos), 12 V por −y, y un paso en el piso (con su agujero en el tablero) para los cables del motor de J1 y del final de carrera de J0, que van por debajo del tablero. La tapa (4 × M3 × 10) tiene rejillas sobre el Sabertooth y sobre los drivers, con los agujeros de un ventilador de 40 mm opcional. Lo de abajo es la bandeja vieja.
 
 - Reemplaza la caja de electrónica del BCN3D (6 × TB6560), en el mismo lugar del tablero, detrás del robot.
 - **CB-141** mide 210 × 100 × 4 mm (entra en la Ender 3 V2). Tiene:
@@ -545,7 +644,7 @@ Si el sensor va en la tapa (que gira con E2), el imán tiene que quedar quieto r
 
 ### 6.16 Ensamblaje solo del brazo (CB-001) – v7.6
 
-- `13_Brazo_Solo\CB-001_Brazo_Solo.SLDASM`: copia de CB-000 que apunta a copias de los subconjuntos, así los originales no se tocan:
+- `10_Variante_B_Telescopico\13_Brazo_Solo\CB-001_Brazo_Solo.SLDASM` (hasta la v7.24, en `13_Brazo_Solo\`): copia de CB-000 que apunta a copias de los subconjuntos, así los originales no se tocan:
   - `CB-100S_Base_Brazo`: solo la lazy susan fija de J1 (CB-120) y su tornillería. Sin tablero ni patas (CB-110), electrónica (CB-140), módulo del motor de J1 (CB-130) ni cámaras (CB-150).
   - `CB-200S_Cintura_J1_Sin_Motor`: sin el motor 5840 (CB-502) ni sus 2 × M4x10.
   - `CB-300BS_Hombro_E2_v7B_Sin_Motor` (v7.12): E2 del telescópico sin el NEMA 17 (CB-505). Las poleas, la correa de la etapa 1 y el final de carrera de J3 quedan.
@@ -593,6 +692,28 @@ Medidas del usuario: microswitch con palanca de 19.8 × 6.4 × 9.5 (agujeros Ø2
 - **Verificado** (`IntfCuerpos.cs brazo`, J1 cada 15°, J2 −45°, 0° y +45°): con q3 = 0 **J1 da la vuelta entera** sin choques; con q3 = 170 tampoco en el sector de atrás (150° … 175°); con q3 = 340 la herramienta toca el mástil o su brazo solo con J1 de +150° a −165° (apuntando hacia atrás). **J1 libre de −160° a +145° con el brazo extendido** (305°). Límite por software recomendado: −155° … +140°, o la vuelta entera con q3 ≤ 170 mm.
 - El pie CB-151 no se usa en este diseño; CB-100 y CB-150 (los del telescópico) no cambian.
 
+### 6.20 Unión del 5840 con E2 y E2 para el tubo de 31,75 – v7.23
+
+| Unión nueva, vista desde la torre (despiece a lo largo de J2) | Piezas impresas para el tubo de 31,75 |
+|---|---|
+| ![Unión](06_Imagenes/CB-311C_Union_5840_E2_trimetric.png) | ![Piezas T](06_Imagenes/CB-301T_piezas_impresas_trimetric.png) |
+
+**Unión de E2 con el eje del 5840 (diseño con cremallera, los dos tubos).** Hasta la v7.22 el cubo de E2 tenía un cuello fino en D (Ø12,4, pared de 1,6 mm) con el buje CB-305 pegado adentro, y el eje D8 del 5840 entraba en CB-305 sin nada que lo frenara hacia afuera: un tirón a lo largo de J2 sacaba el brazo del eje, y el cuello fino llevaba todo el par de J2 (≈ 35 MPa en el plano del D con el pico de 44 kg·cm).
+
+- **CB-311C** (buje impreso, PETG 100 %): doble D de Ø17,6 (planos a 13,6) y 20,8 de largo, con agujero en D a presión (Ø8,05, plano a 3,0 del centro) hasta la punta del eje. Arriba de la punta lleva una **tuerca M4** (entra por una ranura del costado) y una tapa de 3,6 mm con paso Ø4,5. Pasa por el asiento Ø18,3 de la torre, así que se pone en el eje con el motor afuera o adentro de la torre.
+- **E2**: el cuello viejo se rellena (Ø29, a 1,5 mm del agujero Ø32 de la torre y a 1,7 mm del asiento) y lleva el asiento doble D de Ø17,8 hasta z −30, donde E2 apoya en la tapa del buje; un paso Ø4,5 hasta el canal y el cajeado Ø8 de la cabeza del M4, que queda 2 a 3 mm debajo de la pared del canal (el tubo pasa por encima).
+- **Fijación**: 1 × M4 × 14 Allen desde el canal, por la ventana del AS5600 (antes de la tapa CB-303 y del tubo), a la tuerca del buje. El M4 aprieta E2 contra el buje, y el buje queda en el eje a presión (con epoxi, si se quiere permanente). Con el motor fuera de la torre se puede sumar un prisionero M3 sobre el plano del eje (piloto Ø2,5 a 6,8 mm de la cara de abajo del buje, roscado M3); con el motor adentro no se alcanza y no hace falta.
+- **Par**: del eje al buje por el plano del eje; del buje a E2 por los dos planos de 13,6 mm de ancho (≈ 10 MPa con el pico de 44 kg·cm).
+- La torre y el 5840 no cambian. En el CAD, E2 apoya en el aro de la torre (como antes) y la punta del eje toca la tuerca. Si al montarlo E2 toca el aro antes de asentar en el buje, van arandelas finas entre el buje y E2: si no, el M4 aprieta E2 contra la torre y J2 frena.
+- Las piezas de prueba CB-301C3P y CB-310C (y el telescópico CB-301B) siguen con el cuello en D y CB-305.
+
+**E2 para el tubo de 31,75 × 31,75 × 1,5** (1¼"; `CB-000T`, con las piezas en `15_Cremallera_Tubo_31.75` hasta la v7.24 y desde la v7.25 en las carpetas `Tubo_31.75` de `03_Hombro_E2_J2` y `04_Prismatico_E3_J3`): el perfil que se consigue en lugar del de 30 × 30 × 2.
+
+- La **cara de arriba del tubo queda en y 15**, igual que con el de 30: la cremallera, el piñón, el NEMA, la placa CB-306 y sus insertos no cambian. El canal crece hacia abajo y hacia los costados: 32,75 × 32,75 (z ±16,375, y −17,25 … 15,5), con 0,5 mm de juego por lado como antes, y rebajes de 0,7 mm en las uniones de las piezas. El tubo queda centrado en y −0,875.
+- La **brida CB-402T** mantiene la placa en el mismo lugar (la herramienta, el alcance y los parámetros DH no cambian) y solo corre el tapón (28,5 × 20, con chaflanes de 1 mm para el radio de adentro del tubo). El **tapón trasero CB-403T** no tiene la pinza de la correa de la variante A.
+- La escuadra CB-307 (la misma pieza) y el switch de J3 bajan 1,75 mm con el piso del canal y siguen apretados por el tapón en home.
+- El tubo de 31,75 × 1,5 pesa 216 g (el de 30 × 30 × 2, 266 g) y tiene el 94 % de la rigidez a flexión. Los tapones (28,5) entran con 0,1 mm por lado en el interior de 28,75; los pasadores Ø3 × 30 quedan 0,9 mm hundidos de cada lado.
+
 ## 7. Interferencias (resultado del análisis en la pose inicial)
 
 Revisado en la v7.11 y otra vez en la v7.12, con el telescópico, con `IntfCuerpos.cs` (intersección de cuerpos de todos los pares de CB-000, con el documento abierto sin ventana; no incluye los pares internos de la herramienta) en J1 = 0, J2 = 0 y q3 = 0, y barrido del brazo contra la base y entre eslabones en J1 −70°, −67°, 0° y +100°, J2 −45°, 0° y +45° y J3 0 y 340 mm. No hay choques entre piezas. Lo que queda son roscas, apoyos y ajustes de los modelos:
@@ -619,8 +740,8 @@ Resueltos: 1M1B ↔ separador M8x20 (359 mm³, v7.11: separador Ø10), 1M2A ↔ 
 
 1. **Base**: cortar el tablero de 400 × 300 y perforarlo según `CB-111` (eje J1 Ø35, motor Ø42, placa 1M2A, ranuras del módulo del motor, bandeja y patas). Patas al tablero (4 × M5x30 + arandela + tuerca).
 2. **Lazy susan fija**: armar los 8 rodillos (M5x20 + 625ZZ + separador M5x10) en la 1M2A, colocar los 2 × 608ZZ y atornillar la 1M2A al tablero (4 × M4x40 + arandela + tuerca autoblocante).
-3. **Módulo motor J1**: motor 37D bajo la placa de CB-131 (6 × M3x8), polea T5 en el eje (prisionero sobre el plano D), módulo al tablero (4 × M4x30).
-4. **Electrónica**: bandeja al tablero (4 × M4x30). Sabertooth (4 × M3x10) y Mega (5 × M3x8) a los separadores; RAMPS sobre el Mega y A4988 en su zócalo. Soporte CB-142 al tablero (2 tirafondos 3.5 × 16 en los pilotos) y PCA9685 encima (4 × M2.5x8).
+3. **Módulo motor J1** (v7.24): motor 37D en el carro CB-132 desde abajo y 6 × M3 × 6 desde arriba; polea T5 en el eje (prisionero sobre el plano D). Carro al tablero con 4 × M5 × 30 + arandela + tuerca autoblocante abajo (sin apretar), tope CB-133 con 2 × M5 × 40 y la tuerca M5 en su ranura; tornillo M5 × 30 hexagonal desde el lado de J1 con contratuerca. Después de poner la correa (paso 5): tensarla con el tornillo, apretar la contratuerca y los 4 M5 del carro.
+4. **Electrónica** (v7.24): caja CB-143 al tablero con 4 × M4 × 30 desde adentro (arandela y tuerca autoblocante abajo). Mega (6 × M3 × 8), Sabertooth 2x25 (4 × M3 × 8) y PCA9685 (4 × M2,5 × 8) a sus separadores, UBEC entre los topes con un precinto; RAMPS sobre el Mega y A4988 en su zócalo. Cables del motor de J1 y del final de J0 por debajo del tablero y el paso del piso; mazo del brazo por la abertura de +y, sujeto a los anclajes con precintos. Tapa CB-144 con 4 × M3 × 10. **Finales de carrera de la base**: poste CB-161 al tablero (2 tirafondos) y switch en la cara del lado del eje con 2 × M2x12 + tuerca en las colisas, a mitad de recorrido; ajustar la altura con la torre puesta (la leva tiene que apretar la palanca sin tocar el cuerpo). Placa CB-162 bajo el tablero (2 tirafondos) y su switch con 2 × M2x10.
    **Finales de carrera de la base**: poste CB-161 al tablero (2 tirafondos) y switch en la cara del lado del eje con 2 × M2x12 + tuerca en las colisas, a mitad de recorrido; ajustar la altura con la torre puesta (la leva tiene que apretar la palanca sin tocar el cuerpo). Placa CB-162 bajo el tablero (2 tirafondos) y su switch con 2 × M2x10.
 5. **Plato 1M1B**: separador M8x20 (tubo de aluminio 10 × 8 de 20 mm) en el cubo, apoyar sobre los rodillos, eje M8x65 desde arriba y tuerca M8 autoblocante abajo. Correa T5 de 16 mm, tensar.
 6. **Motor del hombro**: meter el 5840 por el lado abierto de la torre, con el buje Ø18 en el asiento Ø18.3 y los resaltes contra la pared, y poner los 2 × M4x10 desde afuera con arandela M4 (DIN 125, Ø9: entra en el avellanado Ø11.5). Apretar firme sin forzar (es plástico) y reapretar a los pocos días.
@@ -637,13 +758,13 @@ Resueltos: 1M1B ↔ separador M8x20 (359 mm³, v7.11: separador Ø10), 1M2A ↔ 
 ## 9. Pendientes / a revisar
 
 - **Motor del hombro (5840)**: los agujeros ya están con las medidas del motor comprado (v7.13) y probados con la pieza CB-211 (borrada en la v7.15, está en el historial de git).
-- **Tamaño de impresión**: CB-210 mide 318 mm de alto y E2 (CB-301B) 305 mm, así que no entran en la Ender 3 V2 (220 × 220 × 250) y hay que partirlos. E2 va en 2 tramos, con uniones a media madera + tornillos. La bandeja CB-141 (210 × 100) sí entra.
+- **Tamaño de impresión**: CB-210 mide 318 mm de alto y E2 (CB-301B) 305 mm, así que no entran en la Ender 3 V2 (220 × 220 × 250) y hay que partirlos. E2 va en 2 tramos, con uniones a media madera + tornillos. La caja de electrónica CB-143 sí entra.
 - **Torque del hombro**: pico ≈ 44 kg·cm con el telescópico (39 con la A; [docs/v7_prismatico.md](../../docs/v7_prismatico.md) §1 y §6; `control/torques.py` todavía modela la A). Medir el 5840 colgando 1 kg a 40 cm del eje antes de imprimir. Imprimir el cubo de E2 macizo y la manga liviana, y hacer el buje CB-305 en aluminio.
 - **J3**: imprimir primero el telescopio (intermedio + interior + bujes) y probar el juego antes de imprimir E2: el intermedio va en el canal 31 × 31 con 0.5 mm y el interior en el buje delantero con 0.2 mm. La correa no es autobloqueante: driver siempre habilitado. Modelar las placas de apriete de las correas (anclaje de E2 y placa dentada del interior).
 - **Carro del riel**: sube todo el robot; con la carrera de 340 mm el brazo cubre la esfera mientras el carro mida hasta **77 mm** (con el tablero de 550 × 550 eran 51 y con la v6, 79). Si el carro tiene que ser más alto, alargar el tubo y la cola 10 mm recupera 350 mm de carrera.
 - **Cables**: mazo AS5600 + NEMA 17 que cruza J2 cerca del eje y después J1; dejar lazo de servicio. Desde la v7.11 se suman los 2 cables del final de carrera de J3 (salen por la pared trasera de E2) y los de los 2 servos de la herramienta hasta el PCA9685 de la base.
 - **Finales de carrera (v7.11)**: el de J0 es provisorio hasta definir el riel y el carro. J2 (v7.15): firmware con home en +45° y tope por software antes de +45°; los M2 de la oreja no están modelados.
-- **Cremallera (CB-000C)**: el tubo tiene 0.5 mm de juego en el canal y puede alejar la cremallera del piñón; si salta un diente, agregar un patín del lado +z. Agujerear el tablero para los 2 × M5 del brazo del mástil (CB-163C). El STEP de `07_STEP` es de la variante A: volver a exportar.
+- **Cremallera (CB-000C)**: el tubo tiene 0.5 mm de juego en el canal y puede alejar la cremallera del piñón; si salta un diente, agregar un patín del lado +z. Agujerear el tablero para los 2 × M5 del brazo del mástil (CB-163C). Los STEP de la v7.16 quedaron viejos y están en `_basurero` (§1): volver a exportarlos. v7.23: medir el tubo que se compre antes de imprimir E2 (30 × 30 o 31,75 × 31,75; el canal deja 0,5 mm por lado) e imprimir primero el buje CB-311C para probarlo en el eje del 5840. El STEP de CB-000C no tiene la unión nueva.
 - **IMU en vez del AS5600 (opcional)**: una IMU sobre E2 mide la inclinación de E2 respecto de la gravedad, que es directamente el ángulo de J2 porque J1 es vertical. Eliminaría el soporte CB-232 y la restricción de rango. Ver la respuesta en el chat.
 - **Herramienta**: articular cabeceo (servo MG996R de la muñeca) y torsión (MG996R + polea GT2) con relaciones; agregar los 4 × M5 horquilla–brida. Medir el racor (hexágono, anillo, cuello y rosca) antes de imprimir CB-606 y CB-620.
 
@@ -652,6 +773,8 @@ Resueltos: 1M1B ↔ separador M8x20 (359 mm³, v7.11: separador Ø10), 1M2A ↔ 
 ## 10. Regenerar / modificar con la API
 
 `08_Scripts_API_SolidWorks` tiene el código C# (API de SolidWorks 2026) que generó todo:
+
+> **v7.25:** los scripts tienen las rutas de cuando se escribieron. Desde la reorganización de la v7.25 muchas piezas cambiaron de carpeta (§2): antes de volver a correr uno, corregí sus rutas (las constantes del principio, por ejemplo `DIR` y `DT` en `Alternativas.cs`).
 
 | Archivo | Qué hace |
 |---|---|
@@ -675,10 +798,11 @@ Resueltos: 1M1B ↔ separador M8x20 (359 mm³, v7.11: separador Ø10), 1M2A ↔ 
 | `SweepJ1.cs` | v7.1: gira J1 con J2 y J3 fijos e informa choques (rango de J1 con el mástil). Desde la v7.7, J1 = 0 apunta al árbol |
 | `Tele.cs` | v7.8: prismático telescópico solo (CB-450B) movido por la variable `q3`, CB-420B, correa 2:1 en el intermedio, e imágenes del recorrido para la animación |
 | `Telescopico.cs` | v7.12: la variante B pasa a oficial: copia SR2 y SR3 a CB-301B y CB-421B (`sr`) y agrega el final de carrera de J3 en la pared trasera de E2-B (`j3b`) |
-| `Alternativas.cs` | v7.14: prismáticos solos C (cremallera y piñón) y D (cable con tambor): piezas, E2-C, tramos E3, ensamblajes con la relación cremallera-piñón, estudio de movimiento, choques en 0/170/340 e imágenes (modos `piezasC subC asmC estudioC verC infoC` (los de D quedaron, pero sus archivos se borraron en la v7.15), `copiarC armarC camC infoCam finJ2 caras:<pieza> cerrar`; compilar con `-r:SolidWorks.Interop.swmotionstudy.dll`) |
+| `Alternativas.cs` | v7.14: prismáticos solos C (cremallera y piñón) y D (cable con tambor): piezas, E2-C, tramos E3, ensamblajes con la relación cremallera-piñón, estudio de movimiento, choques en 0/170/340 e imágenes (modos `piezasC subC asmC estudioC verC infoC tuboImp verTuboImp partirE2 fotoPiezas` (los de D quedaron, pero sus archivos se borraron en la v7.15), `copiarC armarC camC infoCam finJ2 caras:<pieza> cerrar`; v7.17–v7.23: `tuboImp verTuboImp partirE2 placasE2 pruebaCubo verPrueba pruebaPinon verPinon pruebaHombro verHombro asmPiezas: info: bujeJ2 unionJ2 arreglarBuje piezasT asmT verT verC2 fotosV723`; compilar con `-r:SolidWorks.Interop.swmotionstudy.dll`) |
 | `PoseShot.cs` | v7.15: capturas de un ensamblaje en cualquier pose (J1, elevación de J2, q3, como `IntfCuerpos.cs`), con vistas `vista[:ocultar|solo=prefijos[:nombre]]`; v7.16: `archivo=<ruta.step>` exporta en esa pose. Abre con ventana y cierra sin guardar |
 | `ExportStep.cs` / `VerStep.cs` | v7.16: exporta una pieza o ensamblaje a STEP AP214 con colores (sin guardarlo) / importa un STEP, cuenta componentes y cierra lo importado |
 | `Base3040.cs` | v7.7: tablero de 400 × 300 (CB-111 nuevo), patas, bandeja de electrónica y mástil de las cámaras en su lugar nuevo. v7.9 (`centrar`): J1 en el centro del tablero, patas y bandeja corridas |
+| `Base723.cs` | v7.24: montaje en el tablero: carro del motor de J1 con tensor (CB-132) y tope (CB-133), caja de electrónica con tapa (CB-143/CB-144), modelos simples del Sabertooth 2x25 y del UBEC, agujeros nuevos de CB-111 y actualización de CB-130, CB-140, CB-100 y CB-100C (modos `motor caja modelos tablero asmMotor asmCaja arreglos cerrarTablero`) |
 | `Horn21.cs` | v7.7: asiento del horn de plástico del MG996R en CB-603 y CB-605, y pestañas del servo de muñeca en 9 × 49 en CB-601 |
 | `ExportStl.cs` | exporta un STL por pieza impresa a `cad/imprimir/<carpeta>/` (la herramienta a `00_Herramienta`) e informa si entra en la Ender 3 V2. v7.11: activa la pieza antes de exportar y no reemplaza el STL si su volumen difiere más de 1 % del de la pieza (`STL_OUT=<carpeta>` para exportar a otro lado) |
 | `CableServo.cs` | v7.3: ranura para el cable del servo de torsión en CB-602 y agujeros de las orejas corridos |

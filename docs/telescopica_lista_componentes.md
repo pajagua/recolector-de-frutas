@@ -1,6 +1,6 @@
 # Lista de componentes: prismático telescópico (v7B)
 
-Todo lo que hace falta para armar el mecanismo telescópico 2:1 del ensamblaje `CB-450B_Prismatico_Telescopico_Solo`: E2, el motor, las dos correas, los dos tramos de tubo y la brida. Cómo funciona y animación: [prismatico_opciones.md](prismatico_opciones.md#3--telescópica-21). Montaje paso a paso: [v7_prismatico.md §5.2](v7_prismatico.md#52-variante-b).
+Todo lo que hace falta para armar el mecanismo telescópico 2:1 del ensamblaje `CB-450B_Prismatico_Telescopico_Solo`: E2, el motor, las dos correas, los dos tramos de tubo y la brida. Cómo funciona: [v7_prismatico.md §3](v7_prismatico.md#3-b-telescópica-21); animación: [telescopica_movimiento.gif](imagenes/prismatico/telescopica_movimiento.gif). Montaje paso a paso: [v7_prismatico.md §5.2](v7_prismatico.md#52-b-telescópico).
 
 El hombro (motor 5840, buje, AS5600 e imán), la cintura, la base y la herramienta no cambian.
 
@@ -74,14 +74,14 @@ El hombro (motor 5840, buje, AS5600 e imán), la cintura, la base y la herramien
 
 | Pieza | STL | Medida (mm) | Relleno | Notas |
 |:--|:--|:--:|:--|:--|
-| CB-301B Eslabón E2 (manga corta) | [11_v7B…/CB-301B](../cad/imprimir/11_v7B_Prismatico_Telescopico/CB-301B_Eslabon_E2_v7B_Telescopico.stl) | 297 × 95 × 87 | cubo ≥ 6 perímetros y 50 %; manga 4 perímetros y 25 % | **No entra en la Ender 3 V2** (220 × 220): partir en 2 tramos, o imprimir en diagonal si entra |
+| CB-301B Eslabón E2 (manga corta) | [CB-301B](../cad/imprimir/10_Variante_B_Telescopico/03_Hombro_E2_J2/CB-301B_Eslabon_E2_v7B_Telescopico.stl) | 297 × 95 × 87 | cubo ≥ 6 perímetros y 50 %; manga 4 perímetros y 25 % | **No entra en la Ender 3 V2** (220 × 220): partir en 2 tramos, o imprimir en diagonal si entra |
 | CB-306 Placa del NEMA 17 | [03_Hombro…/CB-306](../cad/imprimir/03_Hombro_E2_J2/CB-306_Placa_Soporte_NEMA17_Prismatico.stl) | 62 × 62 × 5 | 100 % | la misma que en la v7A |
-| CB-412B Tapón trasero del intermedio | [CB-412B](../cad/imprimir/11_v7B_Prismatico_Telescopico/CB-412B_Tapon_Trasero_Intermedio_Polea.stl) | 26 × 37 × 30 | 100 % | lleva la polea 16T trasera |
-| CB-413B Soporte de la polea delantera | [CB-413B](../cad/imprimir/11_v7B_Prismatico_Telescopico/CB-413B_Soporte_Polea_Delantera.stl) | 26 × 9 × 16 | 100 % | |
-| CB-414B Buje delantero del intermedio | [CB-414B](../cad/imprimir/11_v7B_Prismatico_Telescopico/CB-414B_Buje_Delantero_Intermedio.stl) | 13 × 26 × 26 | 100 % | guía el tubo interior; mejor en PTFE o UHMW si se puede mecanizar |
-| CB-415B Pinza de la correa de la etapa 1 | [CB-415B](../cad/imprimir/11_v7B_Prismatico_Telescopico/CB-415B_Pinza_Correa_Etapa1.stl) | 23 × 20 × 7 | 100 % | |
-| CB-422B Buje trasero del interior | [CB-422B](../cad/imprimir/11_v7B_Prismatico_Telescopico/CB-422B_Buje_Trasero_Interior_Pinza_2a1.stl) | 18 × 26 × 26 | 100 % | patines + canal de la correa 2:1 |
-| CB-432B Brida de la herramienta (tubo 20 × 20) | [CB-432B](../cad/imprimir/11_v7B_Prismatico_Telescopico/CB-432B_Brida_E3_Herramienta_20x20.stl) | 30 × 80 × 80 | 100 % en el tapón | mismos 4 agujeros M5 que la brida oficial: la herramienta no cambia |
+| CB-412B Tapón trasero del intermedio | [CB-412B](../cad/imprimir/10_Variante_B_Telescopico/04_Prismatico_E3_J3/CB-412B_Tapon_Trasero_Intermedio_Polea.stl) | 26 × 37 × 30 | 100 % | lleva la polea 16T trasera |
+| CB-413B Soporte de la polea delantera | [CB-413B](../cad/imprimir/10_Variante_B_Telescopico/04_Prismatico_E3_J3/CB-413B_Soporte_Polea_Delantera.stl) | 26 × 9 × 16 | 100 % | |
+| CB-414B Buje delantero del intermedio | [CB-414B](../cad/imprimir/10_Variante_B_Telescopico/04_Prismatico_E3_J3/CB-414B_Buje_Delantero_Intermedio.stl) | 13 × 26 × 26 | 100 % | guía el tubo interior; mejor en PTFE o UHMW si se puede mecanizar |
+| CB-415B Pinza de la correa de la etapa 1 | [CB-415B](../cad/imprimir/10_Variante_B_Telescopico/04_Prismatico_E3_J3/CB-415B_Pinza_Correa_Etapa1.stl) | 23 × 20 × 7 | 100 % | |
+| CB-422B Buje trasero del interior | [CB-422B](../cad/imprimir/10_Variante_B_Telescopico/04_Prismatico_E3_J3/CB-422B_Buje_Trasero_Interior_Pinza_2a1.stl) | 18 × 26 × 26 | 100 % | patines + canal de la correa 2:1 |
+| CB-432B Brida de la herramienta (tubo 20 × 20) | [CB-432B](../cad/imprimir/10_Variante_B_Telescopico/04_Prismatico_E3_J3/CB-432B_Brida_E3_Herramienta_20x20.stl) | 30 × 80 × 80 | 100 % en el tapón | mismos 4 agujeros M5 que la brida oficial: la herramienta no cambia |
 
 **Faltan diseñar dos piezas chicas** (no están en el CAD):
 

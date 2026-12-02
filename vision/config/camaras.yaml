@@ -10,7 +10,9 @@ tablero:
   filas: 6
   cuadro_mm: 25.0 # lado real de cada cuadro impreso
 
-# Montaje (CAD: cad/solidworks/01_Base_J0/CB-150_Modulo_Camaras.SLDASM). Valores nominales del CAD, para arrancar;
+# Montaje (CAD de la variante B: cad/solidworks/10_Variante_B_Telescopico/01_Base_J0/CB-150_Modulo_Camaras.SLDASM;
+# con la cremallera el mástil va detrás del tablero: cad/solidworks/01_Base_J0/CB-150C_Modulo_Camaras_Atras.SLDASM).
+# Valores nominales del CAD de la variante B, para arrancar;
 # la calibración estéreo y la cámara -> robot dan los reales.
 # Marco "árbol": origen en el eje J1 sobre la cara del tablero, x hacia el árbol, y lateral, z arriba (mm).
 montaje:
