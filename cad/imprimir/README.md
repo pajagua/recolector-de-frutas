@@ -33,15 +33,19 @@ El anillo de retención de la `.scad` (BOM P20) no hace falta: en el CAD el eje 
 | `CB-121_Placa_Fija_J1_1M2A.stl` | 1 | |
 | `CB-132_Soporte_Motor_J1_Tensor.stl` | 1 | **carro del motor de J1** (v7.24): caja cerrada que corre en 4 colisas, con tensor. PETG, 5 perímetros, 40 %. Con la base en la cama: la tapa es un puente de 50 mm (activá el puente del laminador) o con soportes adentro, que se sacan por el agujero de 40 |
 | `CB-133_Tope_Tensor_J1.stl` | 1 | **tope del tensor de la correa de J1** (v7.24): parado sobre la base, la ranura de la tuerca M5 arriba. 100 % (o 5 perímetros y 50 %) |
-| `CB-143_Caja_Electronica.stl` | 1 | **caja de electrónica** (v7.24): Mega + RAMPS, Sabertooth 2x25, PCA9685 y UBEC 6 V. 212 × 106 × 65 mm: entra en la Ender 3 V2. Con el piso en la cama, sin soportes. 4 perímetros, 20 % |
-| `CB-144_Tapa_Caja_Electronica.stl` | 1 | **tapa de la caja** (v7.24): con la cara de arriba en la cama (la pestaña de centrado queda arriba). 4 perímetros |
-| `CB-153_Cabezal_Mastil.stl` | 1 | |
-| `CB-154_Adaptador_Soporte_Estereo.stl` | 1 | adaptador del soporte estéreo al pivote del mástil; 100 % de relleno |
+| `CB-143_Caja_Electronica.stl` | – | **caja de electrónica** (v7.24; por ahora se imprime el bastidor CB-145): Mega + RAMPS, Sabertooth 2x25, PCA9685 y UBEC 6 V. 212 × 106 × 65 mm: entra en la Ender 3 V2. Con el piso en la cama, **sin soportes** (no hacen falta). 4 perímetros, 20 %. Con la configuración de OrcaSlicer del grupo tarda ≈ 16 h; con capa de 0,28, paredes a 70/45 mm/s, relleno a 80, relleno sólido a 60 y superficie superior a 40, ≈ 11 h. Ojo: las ranuras del precinto del UBEC quedaron debajo del UBEC (ver el README de `cad/solidworks`, §9) |
+| `CB-144_Tapa_Caja_Electronica.stl` | – | **tapa de la caja** (v7.24; va solo con la caja): con la cara de arriba en la cama (la pestaña de centrado queda arriba). 4 perímetros |
+| `CB-145_Bastidor_Electronica.stl` | 1 | **es lo que se imprime por ahora, en lugar de la caja CB-143 + tapa CB-144** (v7.26): solo los separadores (mismos lugares y alturas que la caja), la base del UBEC y un marco de barras de 8 × 3 con los mismos 4 agujeros M4 al tablero; sin tapa. Plano sobre la cama y **sin soportes**: con soportes, Orca llena el canal del precinto del UBEC. ≈ 3 h con la configuración del grupo |
+| `CB-153_Cabezal_Mastil.stl` | 1 | por ahora no: las cámaras van en el soporte provisorio CB-166 |
+| `CB-154_Adaptador_Soporte_Estereo.stl` | 1 | adaptador del soporte estéreo al pivote (del mástil o del soporte provisorio CB-166). v7.27: recortado, sin los topes de las puntas; la placa queda de 37 × 27, el ancho de la placa del medio de CB-156, alrededor de los 4 M3 con tuerca. **Boca abajo** (la cara de arriba de la placa en la cama), sin soportes; 6 perímetros y 40 % (100 % para el mástil) |
 | `CB-156_Soporte_Estereo_C270_Base.stl` | 1 | base del soporte StereoVision_03 (remodelada) con los 4 agujeros para el adaptador |
 | `CB-157_Soporte_Estereo_C270_Tapa.stl` | 2 | tapa del soporte StereoVision_03 (STL original del usuario) |
+| `CB-166_Soporte_Camaras_Provisorio.stl` | 1 | **soporte provisorio de las cámaras** (v7.27), sin mástil y lo más bajo posible: base de 38 × 80 en el centro del frente del tablero (4 tirafondos de 3,5 × 16) con las orejas del pivote M5 del cabezal CB-153 a 20 mm del tablero, para el adaptador CB-154. Las cámaras se inclinan en el pivote de horizontal a unos 45° hacia arriba (lentes a 7,8 cm del tablero horizontales y a 8,9 cm a 15°). Sobre la base, sin soportes. ≈ 1 h 40 min con la configuración del grupo |
 | `CB-161_Soporte_Final_Carrera_J1.stl` | 1 | poste del final de carrera de J1 (v7.11); parado sobre la base |
 | `CB-162_Soporte_Final_Carrera_J0.stl` | 1 | placa del final de carrera de J0, provisoria (v7.11); plana |
 | `CB-165C_Codo_Mastil.stl` | 1 | codo del mástil de las cámaras (40 %, 4 paredes) |
+
+Placa lista para OrcaSlicer con el bastidor, el soporte provisorio, el adaptador CB-154, la base CB-156 y las 2 tapas CB-157: [`Placa_Bastidor_y_Camaras_Provisorias.3mf`](01_Base_J0/Placa_Bastidor_y_Camaras_Provisorias.3mf) (v7.27). Tiene la configuración del grupo con capa de 0,28 y las velocidades más altas (6 h 24 min, 81 g); con las velocidades de siempre son 7 h 42 min. Sin soportes: el adaptador va boca abajo, con 6 perímetros y 40 %.
 
 ## 02_Cintura_J1 (CB-200)
 
@@ -104,6 +108,7 @@ Siguen con el cuello en D viejo y llevan el buje `CB-305` (su STL está en `10_V
 
 | Archivo | Cant. | Notas |
 |---|---|---|
+| `CB-401P1_Tubo_E3_Impreso_Trasero.stl` + `CB-401P2_Tubo_E3_Impreso_Delantero.stl` | 1 + 1 | **tubo de E3 impreso, provisorio en lugar del de aluminio** (v7.17; volvió del basurero en la v7.28): 30 × 30 por fuera, paredes de 4 mm, 250 + 210 mm unidos con una espiga de 20 mm y 2 × M3 × 30 avellanados + tuerca, sin pegamento. Va con el E2 de 30 × 30. Acostado con la cara de la cremallera abajo (la de los agujeros chicos de Ø2,5), el trasero en diagonal, sin soportes. Capa de 0,32, 4 paredes y 100 %: 5 h 06 min + 4 h 14 min con las placas listas `Placa_Tubo_E3_Impreso_Trasero.3mf` y `Placa_Tubo_E3_Impreso_Delantero.3mf` (con la configuración de siempre, 16 h 26 min). La cremallera se atornilla con 6 × M3 × 12 autorroscantes avellanados (v7.29: los 6 pilotos, medidos en el CAD, coinciden con los agujeros de las dos cremalleras CB-431C). Flecha de ≈ 1,5 mm en la punta con 0,5 kg y J3 extendido (calculada en PETG): no dejarlo extendido con carga mucho tiempo |
 | `CB-402_Brida_E3_Herramienta.stl` | 1 | 100 % en el tapón |
 | `CB-403_Tapon_Trasero_Pinza_Correa.stl` | 1 | tapón trasero del tubo; aprieta el final de carrera de J3. La pinza de correa que tiene arriba es de la variante A y no se usa (no molesta: va dentro de la ranura vieja de la correa de la cola) |
 
@@ -111,6 +116,7 @@ Siguen con el cuello en D viejo y llevan el buje `CB-305` (su STL está en `10_V
 
 | Archivo | Cant. | Notas |
 |---|---|---|
+| `CB-401TP1_Tubo_E3_Impreso_31.75_Trasero.stl` + `CB-401TP2_Tubo_E3_Impreso_31.75_Delantero.stl` | 1 + 1 | **tubo de E3 impreso para el de 31,75, provisorio en lugar del de aluminio** (v7.29): el de 30 con 31,75 × 31,75 por fuera, en el mismo lugar que el CB-401T (la cara de la cremallera queda igual), paredes de 4 mm y encastres de 28,75 × 22 en las puntas para el tapón de la brida CB-402T y el del tapón CB-403T. 250 + 210 mm unidos con la misma espiga de 20 mm y 2 × M3 × 30 avellanados + tuerca, sin pegamento: la cabeza y la tuerca van 0,875 mm más hundidas que en el de 30, así nada sobresale. Va con el E2 de 31,75. Acostado con la cara de la cremallera abajo (la de los agujeros chicos de Ø2,5), en diagonal, sin soportes. Capa de 0,32, 4 paredes y 100 %: 5 h 13 min + 4 h 32 min (125 + 107 g) con las placas listas `Placa_Tubo_E3_Impreso_31.75_Trasero.3mf` y `Placa_Tubo_E3_Impreso_31.75_Delantero.3mf`. La cremallera se atornilla igual, con 6 × M3 × 12 autorroscantes avellanados (pilotos medidos en el CAD: coinciden con CB-431C). ≈ 20 % más rígido que el de 30: flecha de ≈ 1,2 mm en las mismas condiciones |
 | `CB-402T_Brida_E3_Tubo31.75.stl` | 1 | brida de la herramienta: la misma placa que CB-402, con tapón de 28,5 para el tubo. 100 % en el tapón |
 | `CB-403T_Tapon_Trasero_Tubo31.75.stl` | 1 | tapón trasero (sin la pinza de la correa); aprieta el final de carrera de J3. 100 % |
 
@@ -122,6 +128,7 @@ Ya impresos: la cremallera y el piñón (`CB-431C`, `CB-432C`), la herramienta y
 |---|---|---|
 | E2 en 3 piezas | `03_Hombro_E2_J2/Tubo_30x30/CB-301C1`, `C2`, `C3` | `03_Hombro_E2_J2/Tubo_31.75/CB-301T1`, `T2`, `T3` |
 | Brida y tapón trasero | `04_Prismatico_E3_J3/Tubo_30x30/CB-402`, `CB-403` | `04_Prismatico_E3_J3/Tubo_31.75/CB-402T`, `CB-403T` |
+| Tubo impreso (provisorio, en lugar del de aluminio) | `04_Prismatico_E3_J3/Tubo_30x30/CB-401P1` y `CB-401P2` | `04_Prismatico_E3_J3/Tubo_31.75/CB-401TP1` y `CB-401TP2` |
 | Para los dos | `03_Hombro_E2_J2/`: `CB-311C` (buje del 5840), `CB-308C` × 4 (placas de unión), `CB-306` (placa del NEMA), `CB-307` (escuadra de J3) y `CB-303` (tapa del AS5600) | |
 
 ### Antes de imprimir: qué revisar (v7.23)
@@ -151,7 +158,7 @@ Piezas del prismático telescópico 2:1, ordenadas por subsistema. Lista complet
 
 ## Lo que ya no se usa
 
-Está en [`_basurero/cad/imprimir/`](../../_basurero/LEEME.md), con la misma ruta que tenía (v7.25): el soporte viejo del motor de J1 (CB-131), la bandeja de electrónica (CB-141), el soporte del PCA9685 (CB-142) y el tubo de E3 impreso (CB-401P1 + CB-401P2).
+Está en [`_basurero/cad/imprimir/`](../../_basurero/LEEME.md), con la misma ruta que tenía (v7.25): el soporte viejo del motor de J1 (CB-131), la bandeja de electrónica (CB-141) y el soporte del PCA9685 (CB-142).
 
 No hay STL de las piezas compradas (`05_Comerciales`), del tablero de madera (CB-111), ni de los tubos de aluminio (CB-152, CB-163C, CB-401, CB-401T, CB-411B, CB-421B).
 

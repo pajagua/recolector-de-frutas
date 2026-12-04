@@ -97,7 +97,7 @@ Solo cambia el eslabón E2 con el prismático (y, en C, el brazo del mástil de 
 |---|---|---|---|
 | Motor paso a paso NEMA 17 | 40 mm, 0,42 N·m, 1,7 A, eje Ø5 (17HS4401) | 1 | CB-505 |
 | Piñón módulo 1 | 18 dientes, agujero 5 mm, con prisionero (o impreso, CB-432C) | 1 | CB-432C |
-| Tubo cuadrado de aluminio | 30 × 30 × 2 mm, **440 mm**, **o 31,75 × 31,75 × 1,5 (1¼"), 440 mm** con las piezas T (v7.23) | 1 | CB-401 / CB-401T |
+| Tubo cuadrado de aluminio | 30 × 30 × 2 mm, **440 mm** (o el impreso provisorio CB-401P1 + CB-401P2, abajo), **o 31,75 × 31,75 × 1,5 (1¼"), 440 mm** con las piezas T (v7.23; o el impreso provisorio CB-401TP1 + CB-401TP2) | 1 | CB-401 / CB-401T |
 | Pasador de acero | Ø3 × 30 mm | 2 | – |
 | Remache pop de cabeza avellanada Ø3,2 (o M3 × 8 avellanado + tuerca) | cremallera → tubo, 3 por tramo. **No de cabeza redonda**: arriba del pie quedan 0,5 mm hasta E2 | 6 | – |
 | Inserto térmico M3 | para PETG, Ø exterior ≈ 4,6 mm, largo 5–6 mm | 4 | – |
@@ -127,7 +127,7 @@ Solo cambia el eslabón E2 con el prismático (y, en C, el brazo del mástil de 
 | CB-402 Brida de E3 | 100 % en el tapón | con el tubo de 31,75: CB-402T |
 | CB-307 Escuadra del final de J3 | ≥ 4 perímetros | |
 | CB-165C Codo del mástil | 40 % | |
-| CB-401P1 + CB-401P2 Tubo de E3 impreso | – | **ya no se usa** (v7.25: está en `_basurero/`, se usa el de aluminio). Era la opción impresa en lugar del de aluminio: 250 + 210 mm, acostados con la cara de la cremallera abajo; unión con 2 × M3 × 30 avellanados + tuerca, al ras (sin pegamento); ≈ 1,5 mm de flecha en la ventosa con J3 extendido y 0,5 kg |
+| CB-401P1 + CB-401P2 Tubo de E3 impreso (provisorio) | 100 % | en lugar del de aluminio, como tubo provisorio (v7.28; va con el E2 de 30 × 30; con capa de 0,32, 5 h 06 min + 4 h 14 min): 250 + 210 mm, acostados con la cara de la cremallera abajo; unión con 2 × M3 × 30 avellanados + tuerca, al ras (sin pegamento); ≈ 1,5 mm de flecha en la ventosa con J3 extendido y 0,5 kg. Con el tubo de 31,75: CB-401TP1 + CB-401TP2 (v7.29; 5 h 13 min + 4 h 32 min; ≈ 1,2 mm de flecha). Los pilotos de los dos coinciden con los agujeros de la cremallera CB-431C (medidos en el CAD) |
 
 ### 4.2 B: telescópico
 
@@ -193,7 +193,8 @@ Sirve para los dos tubos: 30 × 30 × 2 (`CB-301C1/C2/C3`, `CB-402`, `CB-403`) o
 5. **Piñón.** Entralo por el frente del canal, subilo a la ranura y llevalo debajo del agujero del motor, con el cubo hacia arriba.
 6. **Motor a E2.** Bajá el motor con la placa, pasando el eje por el piñón, y atornillá la placa con 4 × M3 × 10. Dejá la cara de abajo de los dientes a **28 mm de la cara del motor** (y = 19 en E2) y apretá el prisionero sobre el plano del eje.
 7. **Final de carrera de J3.** Escuadra CB-307 sobre el piso del canal, contra la pared trasera, sujeta con un **M5 × 70** que atraviesa la cola de arriba abajo (arandelas y tuerca autoblocante abajo); switch con 2 × M2 × 10 y cables por el paso Ø6 de la pared trasera.
-8. **Tubo.** Si es el impreso (solo 30 × 30): uní los 2 tramos con la espiga y los 2 × M3 × 30 avellanados (tuerca en el hexágono), atornillá la cremallera con los 6 autorroscantes y seguí con la brida y el tapón como abajo. Si es de aluminio: cortalo a 440 mm y perforá Ø3 a 10 mm de cada punta, de arriba hacia abajo. Pegá la brida (CB-402 o CB-402T) y el tapón (CB-403 o CB-403T) con epoxi y clavá los pasadores Ø3 × 30 (en el de 31,75 quedan 0,9 mm hundidos de cada lado).
+8. **Tubo.** Si es el impreso (CB-401P1/P2 para el de 30 × 30, CB-401TP1/TP2 para el de 31,75): uní los 2 tramos con la espiga, con los pilotos de la cremallera (Ø2,5) de los dos del mismo lado, y los 2 × M3 × 30 avellanados (tuerca en el hexágono). Atornillá la cremallera con los 6 autorroscantes en los pilotos, con los 2 tramos seguidos y a tope (el paso 9 es para el de aluminio), y seguí con la brida y el tapón como abajo: los agujeros Ø3,2 de los pasadores ya están. Si es de aluminio: cortalo a 440 mm y perforá Ø3 a 10 mm de cada punta, de arriba hacia abajo. Pegá la brida (CB-402 o CB-402T) y el tapón (CB-403 o CB-403T) con epoxi y clavá los pasadores Ø3 × 30 (en el de 31,75 quedan 0,9 mm hundidos de cada lado).
+   Imágenes del impreso de 31,75: [unión de los tramos](imagenes/prismatico/CB-401TP_union.png), [cremallera, brida y tapón](imagenes/prismatico/CB-401TP_cremallera_brida_tapon.png) y [armado](imagenes/prismatico/CB-401TP_armado.png).
 9. **Cremallera.** Apoyá los 2 tramos arriba del tubo, seguidos y a tope (el primero empieza 15 mm delante de la punta trasera), alineados contra una regla, con el borde del pie del lado de la torre a 0,5 mm del costado del tubo de 30 (a 1,4 mm en el de 31,75). Marcá y perforá los 6 agujeros y fijalos con **remaches pop de cabeza avellanada Ø3,2** o M3 avellanados con tuerca adentro del tubo: arriba del pie quedan 0,5 mm hasta E2 y una cabeza redonda choca. Pasá un dedo por la unión: el diente no tiene que tener escalón.
 10. Meté el tubo por el frente de E2 hasta el fondo (home): la cremallera pasa por la ranura y engrana con el piñón. Girá el piñón a mano: el tubo tiene que ir y volver sin saltos en los 340 mm.
 11. **Herramienta.** Horquilla CB-601 a la brida con 4 × M5 × 25 + tuerca.
