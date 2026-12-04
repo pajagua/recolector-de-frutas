@@ -9,7 +9,7 @@
 | Préstamo laboratorio | 6 |
 | Compra grupal | 13 |
 | Propio | 6 |
-| Impresión 3D | 37 |
+| Impresión 3D | 39 |
 | Por comprar | 67 |
 | Por definir | 7 |
 
@@ -18,8 +18,8 @@
 | En mano | 3 |
 | Prestado | 5 |
 | Pedido | 10 |
-| Falta | 110 |
-| Por confirmar | 8 |
+| Falta | 108 |
+| Por confirmar | 12 |
 
 **Gastado (compra grupal, sin envío): USD 135.69**
 
@@ -115,7 +115,7 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 | H33 | Tornillo M2 × 10 autorroscante | Cabeza redonda | 2 | u | Por comprar | Pilotos de Ø1,6 en las piezas impresas |
 | H34 | Tornillo M2 × 12 | Cabeza redonda; 2 tuercas M2 para el de J1 | 6 | u | Por comprar | Piloto de Ø1,6 en la pared de abajo del alojamiento de CB-301B |
 | H35 | Tornillo M2,5 × 8 autorroscante | Cabeza redonda | 4 | u | Por comprar |  |
-| H36 | Tirafondo Ø3,5 × 16 | Cabeza redonda | 4 | u | Por comprar | Pilotos de Ø2,5 en el tablero (CB-111) |
+| H36 | Tirafondo Ø3,5 × 16 | Cabeza redonda | 10 | u | Por comprar | Pilotos de Ø2,5 en el tablero (CB-111) |
 | H37 | Tornillo M3 × 25 + tuerca M3 autoblocante |  | 1 | u | Por comprar |  |
 | H38 | Tornillo M3 × 20 + tuerca M3 autoblocante |  | 1 | u | Por comprar |  |
 | H39 | Tornillo M3 × 4 |  | 2 | u | Por comprar | No pueden asomar por dentro del tubo: por ahí pasa la correa 2:1 |
@@ -131,7 +131,7 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 | X05 | Tubo cuadrado de aluminio | 30 × 30 × 2 mm, largo 275 mm | 1 | u | Por comprar | CAD: CB-411B. Se desliza en el canal 31 × 31 de E2: cinta de PTFE (X06). Ventana 14,5 × 9,4 adelante, muesca 3 × 9,4 atrás y 4 agujeros roscados M3 en la cara de arriba (docs/v7_prismatico.md §5.2) |
 | X06 | Cinta de PTFE adhesiva | Ancho ≥ 20 mm | 0.5 | m | Por comprar |  |
 | X07 | Precinto plástico | ≈ 3 mm de ancho | 2 | u | Por comprar |  |
-| X08 | Tubo cuadrado de aluminio | 20 × 20 × 1,5 mm, largo 627 mm | 1 | u | Por comprar | CAD: CB-152 |
+| X08 | Tubo cuadrado de aluminio | 20 × 20 × 1,5 mm, largo 627 mm | 1 | u | Por comprar | Por ahora no hace falta: soporte provisorio CB-166 (P26b). CAD: CB-152 |
 | X09 | Tubo cuadrado de aluminio | 20 × 20 × 1,5 mm, largo 263 mm | 1 | u | Por comprar | CAD: CB-421B. Pasa por el buje delantero CB-414B (20,4 mm) con 0,2 mm de juego |
 | X10 | Macho M3 + broca de 2,5 mm |  | 1 | u | Por comprar | Herramienta |
 
@@ -146,7 +146,11 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 | S01 | Módulo AS5600 | Compra grupal | En el pedido figura 'Encoder' (Amazon, USD 7.99): confirmar que es el AS5600 |
 | S02 | Imán de neodimio diametral | Compra grupal | Suele venir con el módulo AS5600 |
 | T03 | Correa GT2 cerrada | Compra grupal | Puede venir en el 'Kit correa y polea' (T04) |
+| X08 | Tubo cuadrado de aluminio | Por comprar | Por ahora no hace falta: soporte provisorio CB-166 (P26b). CAD: CB-152 |
+| P04 | CB-143 Caja de electrónica | Impresión 3D | Por ahora se imprime el bastidor CB-145 (P04c) en su lugar. v7.24: reemplaza a CB-141 y CB-142; 212 × 106 × 65 mm. STL: cad/imprimir/01_Base_J0/CB-143_Caja_Electronica.stl |
+| P04b | CB-144 Tapa de la caja de electrónica | Impresión 3D | Por ahora se imprime el bastidor CB-145 (P04c) en su lugar. v7.24. STL: cad/imprimir/01_Base_J0/CB-144_Tapa_Caja_Electronica.stl |
 | P20 | Anillo de retención del eje hueco | Impresión 3D | Solo en el .scad: no hace falta con el CAD, donde lo reemplazan el separador P29, la arandela P30 y el seguro H32 |
+| P23 | CB-153 Cabezal del mástil | Impresión 3D | Por ahora no: las cámaras van en el soporte provisorio CB-166 (P26b). Relleno 100 %. Orejas del pivote de cabeceo M5 |
 
 ## BOM por subsistema
 
@@ -186,7 +190,7 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 
 | ID | Componente | Especificación | Cant. | Un. | Uso | Origen | Estado | Notas |
 |---|---|---|---|---|---|---|---|---|
-| V01 | Cámara web USB Logitech C270 | 720p, 30 fps, foco fijo, ~55° de campo diagonal | 2 | u | Visión estéreo, en el soporte CB-156 del mástil (71 mm entre lentes) | Compra grupal | Pedido | Precio del pedido 'Cámaras': confirmar si es por unidad o por las dos. CAD: CB-515. Se cuelgan con su propia pinza de monitor en la pared del soporte |
+| V01 | Cámara web USB Logitech C270 | 720p, 30 fps, foco fijo, ~55° de campo diagonal | 2 | u | Visión estéreo, en el soporte CB-156 (sobre el soporte provisorio CB-166 por ahora, después en el mástil) (71 mm entre lentes) | Compra grupal | Pedido | Precio del pedido 'Cámaras': confirmar si es por unidad o por las dos. CAD: CB-515. Se cuelgan con su propia pinza de monitor en la pared del soporte |
 | V02 | Notebook | Python + OpenCV | 1 | u | Visión y control de alto nivel | Propio | En mano |  |
 | V03 | Tablero de calibración | Damero 9 × 6 esquinas, cuadro 25 mm, sobre base rígida | 1 | u | Stereo calibration | Propio | Falta | Medidas en vision/config/camaras.yaml |
 
@@ -248,13 +252,13 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 |---|---|---|---|---|---|---|---|---|
 | H01 | Tornillo M3 × 6 Allen | DIN 912 | 14 | u | 4 NEMA 17 → placa CB-306 · 4 AS5600 → tapa de E2 · 6 motor 37D → carro CB-132 (v7.24) | Por comprar | Falta |  |
 | H02 | Tornillo M3 × 8 |  | 10 | u | 6 Arduino MEGA → caja CB-143 · 4 Sabertooth → caja CB-143 (autorroscantes; v7.24) | Por comprar | Falta |  |
-| H03 | Tornillo M3 × 10 |  | 17 | u | 3 tapa de E2 → E2 · 4 tapa CB-144 → caja CB-143 (v7.24) · 4 pestañas del servo de torsión → porta-servo · 2 porta-servo → piso de la caja · 4 placa CB-306 → insertos de E2 | Por comprar | Falta |  |
+| H03 | Tornillo M3 × 10 |  | 17 | u | 3 tapa de E2 → E2 · 4 tapa CB-144 → caja CB-143 (v7.24; solo con la caja) · 4 pestañas del servo de torsión → porta-servo · 2 porta-servo → piso de la caja · 4 placa CB-306 → insertos de E2 | Por comprar | Falta |  |
 | H04 | Tornillo M3 × 12 |  | 12 | u | 4 tapa de la caja de torsión · 4 pestañas del servo de muñeca → horquilla (Allen, con tuerca H27) · 4 base del soporte estéreo CB-156 → adaptador CB-154 | Por comprar | Falta |  |
 | H05 | Tornillo M4 × 30 |  | 6 | u | 2 soporte del imán → torre · 4 caja de electrónica → tablero (v7.24) | Por comprar | Falta |  |
 | H06 | Tornillo M4 × 40 |  | 4 | u | Placa fija 1M2A → tablero | Por comprar | Falta |  |
 | H07 | Tornillo M4 × 45 |  | 6 | u | Torre 2M1D → plato 1M1B | Por comprar | Falta |  |
 | H08 | Tornillo M5 × 20 |  | 8 | u | Ejes de los rodillos | Por comprar | Falta |  |
-| H09 | Tornillo M5 × 30 |  | 9 | u | 4 patas → tablero · 4 carro del motor de J1 → tablero (v7.24) · 1 pivote de la barra estéreo (CB-153/154) | Por comprar | Falta |  |
+| H09 | Tornillo M5 × 30 |  | 9 | u | 4 patas → tablero · 4 carro del motor de J1 → tablero (v7.24) · 1 pivote del adaptador CB-154 (en CB-153 o en el soporte provisorio CB-166) | Por comprar | Falta |  |
 | H10 | Tornillo M5 × 25 |  | 4 | u | Horquilla → brida de E3 | Por comprar | Falta | No modelado: brida de 10 mm + placa de la horquilla de 8 mm + tuerca |
 | H11 | Tornillo M4 × 10 Allen | DIN 912 | 2 | u | Motor 5840 → torre (rosca M4 prof. 6 del motor), con arandela H19 | Por comprar | Falta |  |
 | H12 | Tornillo M8 × 25 |  | 1 | u | Pivote libre de la muñeca | Por comprar | Falta | No modelado |
@@ -279,7 +283,7 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 | H33 | Tornillo M2 × 10 autorroscante | Cabeza redonda | 2 | u | Final de carrera de J0 → CB-162 | Por comprar | Falta | Pilotos de Ø1,6 en las piezas impresas |
 | H34 | Tornillo M2 × 12 | Cabeza redonda; 2 tuercas M2 para el de J1 | 6 | u | 2 final de carrera de J1 → poste CB-161 (con tuerca, en las colisas) · 2 final de carrera de J3 → alojamiento de CB-301B (autorroscantes) · 2 final de carrera de J2 → oreja de CB-303 (autorroscantes, pilotos Ø1,7) | Por comprar | Falta | Piloto de Ø1,6 en la pared de abajo del alojamiento de CB-301B |
 | H35 | Tornillo M2,5 × 8 autorroscante | Cabeza redonda | 4 | u | PCA9685 → caja CB-143 (v7.24) | Por comprar | Falta |  |
-| H36 | Tirafondo Ø3,5 × 16 | Cabeza redonda | 4 | u | Soportes CB-161 (final de J1) y CB-162 (final de J0) → tablero | Por comprar | Falta | Pilotos de Ø2,5 en el tablero (CB-111) |
+| H36 | Tirafondo Ø3,5 × 16 | Cabeza redonda | 10 | u | Soportes CB-161 (final de J1) y CB-162 (final de J0) → tablero · 2 bastidor CB-145 → tablero (opcionales) · 4 soporte provisorio de las cámaras CB-166 → tablero | Por comprar | Falta | Pilotos de Ø2,5 en el tablero (CB-111) |
 | H37 | Tornillo M3 × 25 + tuerca M3 autoblocante |  | 1 | u | Eje de la polea 16T trasera (tapón CB-412B) | Por comprar | Falta |  |
 | H38 | Tornillo M3 × 20 + tuerca M3 autoblocante |  | 1 | u | Eje de la polea 16T delantera (soporte CB-413B) | Por comprar | Falta |  |
 | H39 | Tornillo M3 × 4 |  | 2 | u | Soporte CB-413B → tubo intermedio (roscado en la pared) | Por comprar | Falta | No pueden asomar por dentro del tubo: por ahí pasa la correa 2:1 |
@@ -300,7 +304,7 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 | X05 | Tubo cuadrado de aluminio | 30 × 30 × 2 mm, largo 275 mm | 1 | u | Tramo intermedio del telescopio (J3) | Por comprar | Falta | CAD: CB-411B. Se desliza en el canal 31 × 31 de E2: cinta de PTFE (X06). Ventana 14,5 × 9,4 adelante, muesca 3 × 9,4 atrás y 4 agujeros roscados M3 en la cara de arriba (docs/v7_prismatico.md §5.2) |
 | X06 | Cinta de PTFE adhesiva | Ancho ≥ 20 mm | 0.5 | m | Canal 31 × 31 de E2 y buje delantero CB-414B (guías de J3) | Por comprar | Falta |  |
 | X07 | Precinto plástico | ≈ 3 mm de ancho | 2 | u | Extremos de la correa de la etapa 1 en la pinza CB-415B | Por comprar | Falta |  |
-| X08 | Tubo cuadrado de aluminio | 20 × 20 × 1,5 mm, largo 627 mm | 1 | u | Mástil de las cámaras | Por comprar | Falta | CAD: CB-152 |
+| X08 | Tubo cuadrado de aluminio | 20 × 20 × 1,5 mm, largo 627 mm | 1 | u | Mástil de las cámaras | Por comprar | Por confirmar | Por ahora no hace falta: soporte provisorio CB-166 (P26b). CAD: CB-152 |
 | X09 | Tubo cuadrado de aluminio | 20 × 20 × 1,5 mm, largo 263 mm | 1 | u | Tramo interior del telescopio = E3 (J3) | Por comprar | Falta | CAD: CB-421B. Pasa por el buje delantero CB-414B (20,4 mm) con 0,2 mm de juego |
 | X10 | Macho M3 + broca de 2,5 mm |  | 1 | u | Roscar los 4 agujeros de la cara de arriba del tramo intermedio | Por comprar | Falta | Herramienta |
 
@@ -312,8 +316,9 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 | P02 | CB-121 Placa fija J1 (1M2A) | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta |  |
 | P03 | CB-132 Carro del motor de J1 con tensor (37D) | PETG, 5 perímetros, 40 % | 1 | u | Motor 37D + polea T5; corre en 4 colisas | Impresión 3D | Falta | v7.24: reemplaza a CB-131. STL: cad/imprimir/01_Base_J0/CB-132_Soporte_Motor_J1_Tensor.stl |
 | P03b | CB-133 Tope del tensor de J1 | PETG, 100 % | 1 | u | Tornillo empujador M5 × 30 del carro | Impresión 3D | Falta | v7.24. STL: cad/imprimir/01_Base_J0/CB-133_Tope_Tensor_J1.stl |
-| P04 | CB-143 Caja de electrónica | PETG, 4 perímetros, 20 % | 1 | u | Mega + RAMPS, Sabertooth 2x25, PCA9685, UBEC | Impresión 3D | Falta | v7.24: reemplaza a CB-141 y CB-142; 212 × 106 × 65 mm. STL: cad/imprimir/01_Base_J0/CB-143_Caja_Electronica.stl |
-| P04b | CB-144 Tapa de la caja de electrónica | PETG, 4 perímetros | 1 | u | Rejillas y agujeros de un ventilador de 40 mm opcional | Impresión 3D | Falta | v7.24. STL: cad/imprimir/01_Base_J0/CB-144_Tapa_Caja_Electronica.stl |
+| P04 | CB-143 Caja de electrónica | PETG, 4 perímetros, 20 % | 1 | u | Mega + RAMPS, Sabertooth 2x25, PCA9685, UBEC | Impresión 3D | Por confirmar | Por ahora se imprime el bastidor CB-145 (P04c) en su lugar. v7.24: reemplaza a CB-141 y CB-142; 212 × 106 × 65 mm. STL: cad/imprimir/01_Base_J0/CB-143_Caja_Electronica.stl |
+| P04b | CB-144 Tapa de la caja de electrónica | PETG, 4 perímetros | 1 | u | Rejillas y agujeros de un ventilador de 40 mm opcional | Impresión 3D | Por confirmar | Por ahora se imprime el bastidor CB-145 (P04c) en su lugar. v7.24. STL: cad/imprimir/01_Base_J0/CB-144_Tapa_Caja_Electronica.stl |
+| P04c | CB-145 Bastidor abierto de la electrónica (se imprime en lugar de la caja) | PLA o PETG, 4 perímetros, 25 % | 1 | u | En lugar de la caja CB-143 + tapa CB-144: solo los separadores del Mega, el Sabertooth 2x25 y el PCA9685 y la base del UBEC | Impresión 3D | Falta | v7.26; elegido el 2026-12-02 para la entrega parcial. ≈ 3 h de impresión (la caja, ≈ 16 h). Mismos separadores y los mismos 4 agujeros M4 al tablero (H05); sin tapa, así que no van los 4 M3 × 10 de la tapa (H03). 2 tirafondos Ø3,5 opcionales en el medio (H36). Imprimir sin soportes. STL: cad/imprimir/01_Base_J0/CB-145_Bastidor_Electronica.stl |
 | P05 | CB-201 Plato giratorio con dientes T5 (1M1B) | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta |  |
 | P06 | CB-210 Torre de cintura (2M1D mod) | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | 318 mm de alto: hay que partirla para la Ender 3 V2 · leva del final de carrera de J1 en la base (v7.13: aprieta el switch con J1 entre −95° y −68°) · v7.13: asiento Ø18 |
 | P07 | CB-232 Soporte del imán | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta |  |
@@ -332,10 +337,11 @@ Todo lo de esta tabla es del laboratorio y se devuelve al terminar el TPF.
 | P20 | Anillo de retención del eje hueco | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Por confirmar | Solo en el .scad: no hace falta con el CAD, donde lo reemplazan el separador P29, la arandela P30 y el seguro H32 |
 | P21 | CB-306 Placa soporte del NEMA 17 (J3) | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | Relleno 100 %. Va a E2 (CB-301B) con 4 insertos M3 (H26) |
 | P22 | CB-151 Pie del mástil de las cámaras | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | Relleno 100 % |
-| P23 | CB-153 Cabezal del mástil | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | Relleno 100 %. Orejas del pivote de cabeceo M5 |
-| P24 | CB-154 Adaptador del soporte estéreo | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | Relleno 100 %. Une el pivote del cabezal con la base del soporte. STL: cad/imprimir/01_Base_J0/CB-154_Adaptador_Soporte_Estereo.stl |
+| P23 | CB-153 Cabezal del mástil | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Por confirmar | Por ahora no: las cámaras van en el soporte provisorio CB-166 (P26b). Relleno 100 %. Orejas del pivote de cabeceo M5 |
+| P24 | CB-154 Adaptador del soporte estéreo | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | Relleno 100 %. Une el pivote del cabezal con la base del soporte. STL: cad/imprimir/01_Base_J0/CB-154_Adaptador_Soporte_Estereo.stl v7.27: recortado (sin los topes, placa de 37 × 27); se imprime boca abajo y sin soportes; para el soporte provisorio alcanzan 6 perímetros y 40 % |
 | P25 | CB-156 Base del soporte estéreo (StereoVision_03) | PETG, ≥ 4 perímetros | 1 | u |  | Impresión 3D | Falta | Remodelada del STL del usuario con los 4 agujeros para el adaptador ya hechos. STL: cad/imprimir/01_Base_J0/CB-156_Soporte_Estereo_C270_Base.stl |
 | P26 | CB-157 Tapa del soporte estéreo | PETG, ≥ 4 perímetros | 2 | u |  | Impresión 3D | Falta | Traba la pinza de cada C270. STL: cad/imprimir/01_Base_J0/CB-157_Soporte_Estereo_C270_Tapa.stl |
+| P26b | CB-166 Soporte provisorio de las cámaras (sin mástil) | PLA o PETG, 4 perímetros, 25 % | 1 | u | Por ahora, en lugar del mástil: en el centro del frente del tablero, con el pivote M5 para el adaptador CB-154 | Impresión 3D | Falta | v7.27. 4 tirafondos Ø3,5 × 16 al tablero (H36) y el M5 × 30 + tuerca autoblocante del pivote (H09, H16). Parado sobre la base, sin soportes. STL: cad/imprimir/01_Base_J0/CB-166_Soporte_Camaras_Provisorio.stl |
 | P28 | CB-620 Llave de montaje del racor (herramienta) | PETG, 4 perímetros, 50 % | 1 | u | Apretar el racor N03 contra la ventosa desde el lado de la polea | Impresión 3D | Falta | No va en el robot. Hexágono de 12,4 para el racor de 12. STL: cad/imprimir/00_Herramienta/CB-620_Llave_Montaje_Racor.stl |
 | P29 | CB-621 Separador del eje hueco | PETG, 100 % | 1 | u | Entre el cubo de la polea del eje y el rodamiento 6806 de la tapa | Impresión 3D | Falta | Ø30,4 / Ø33,4 × 4,5. STL: cad/imprimir/00_Herramienta/CB-621_Separador_Eje_Hueco.stl |
 | P30 | CB-622 Arandela del seguro del eje hueco | PETG, 100 % | 1 | u | Entre el rodamiento 6806 del piso y el seguro H32 | Impresión 3D | Falta | Ø30,3 / Ø33,4 × 1. STL: cad/imprimir/00_Herramienta/CB-622_Arandela_Seguro_Eje.stl |
